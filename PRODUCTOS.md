@@ -1,8 +1,8 @@
 # Cargar productos en MUSA ♡
 
-Por ahora el catálogo público de MUSA está enfocado en **productos digitales**.
+El catálogo público de MUSA incluye **productos digitales y físicos**. Los físicos se publican cuando están disponibles para la venta (con su `stock` mayor a 0).
 
-Los productos activos viven en `data/products.json`. Los productos físicos quedan fuera de la tienda hasta que estén realmente disponibles.
+Los productos activos viven en `data/products.json`. Usá `active: false` para ocultar un producto sin borrarlo.
 
 ## Para agregar un workbook digital
 
@@ -25,6 +25,6 @@ La entrega del PDF no se configura en este archivo. El backend usa las variables
 
 ## Productos físicos
 
-Cuando MUSA incorpore nuevamente productos físicos, se pueden reactivar en el catálogo y volver a conectar stock, peso, medidas y logística.
+Para un producto físico completá también `stock`, `category`, `note` (aclaraciones importantes, por ejemplo qué no incluye) y las imágenes en `assets/products/`. Los costos internos no se cargan en este archivo porque es público.
 
 Los campos de peso y dimensiones pueden volver a utilizarse para futuras cotizaciones con Correo Argentino, Andreani o PUDO.

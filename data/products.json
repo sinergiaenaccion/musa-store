@@ -352,5 +352,52 @@
     ],
     "favorites": false,
     "sizes": []
+  },
+  {
+    "id": "MUSA-F02",
+    "name": "Almohada Térmica USB Gatito",
+    "price": 89900,
+    "stock": 2,
+    "category": "Confort y bienestar",
+    "badge": "MUSA CONFORT",
+    "sub": "Calor USB · 5 niveles · temporizador",
+    "description": "¡Tu compañero de confort para los días de frío! Disfrutá de una sensación de calidez y comodidad con esta adorable almohada térmica con diseño de gatito. Suave, confortable y práctica, es ideal para acompañarte mientras descansás, leés, mirás una película o trabajás.",
+    "includes": [
+      "5 niveles de temperatura: 35 °C a 55 °C",
+      "5 opciones de temporizador: 2, 4, 6, 8 y 10 horas",
+      "Alimentación USB 5 V / 2 A",
+      "Control integrado de temperatura y tiempo",
+      "Cable USB de 150 cm con control",
+      "Medidas: 47 × 12 × 9 cm, cable de conexión adicional de 20 cm",
+      "Color gris y blanco",
+      "Incluye manual de instrucciones"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/almohada-gatito/02.webp",
+    "gallery": [
+      "assets/products/almohada-gatito/01.webp",
+      "assets/products/almohada-gatito/02.webp",
+      "assets/products/almohada-gatito/03.webp",
+      "assets/products/almohada-gatito/04.webp",
+      "assets/products/almohada-gatito/05.webp",
+      "assets/products/almohada-gatito/06.webp",
+      "assets/products/almohada-gatito/07.webp",
+      "assets/products/almohada-gatito/08.webp",
+      "assets/products/almohada-gatito/09.webp"
+    ],
+    "bg": "#ffd8e9",
+    "featured": true,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "tech",
+      "calor",
+      "usb",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "note": "El paquete incluye el cable USB con control, pero no incluye adaptador de corriente. Se conecta a un puerto USB de 5 V / 2 A (computadora, power bank, cargador de auto o adaptador de pared)."
   }
 ]
