@@ -404,5 +404,38 @@
     ],
     "favorites": false,
     "sizes": []
+  },
+  {
+    "id": "MUSA-B01-VERDE",
+    "name": "Set de brochas mini Verde",
+    "price": 9900,
+    "stock": 1,
+    "category": "Beauty",
+    "badge": "MUSA BEAUTY",
+    "sub": "Set de brochas de maquillaje · estuche verde",
+    "description": "Set de brochas de maquillaje de tamaño mini, guardado en un estuche plegable con broche. Ideal para llevar en la cartera y tener siempre a mano para retoques.",
+    "includes": [
+      "Set de 8 brochas de maquillaje",
+      "Estuche plegable con broche",
+      "Color verde"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/brochas-verde/01.webp",
+    "bg": "#eef6f1",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "usage": "Usar las brochas secas o ligeramente humedecidas. Lavar con agua tibia y jabón neutro después de cada uso.",
+    "tags": [
+      "beauty",
+      "brochas",
+      "maquillaje"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "gallery": [
+      "assets/products/brochas-verde/01.webp"
+    ]
   }
 ]
