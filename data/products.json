@@ -320,8 +320,8 @@
     ],
     "digital": false,
     "active": true,
-    "image": "https://acdn-us.mitiendanube.com/stores/004/619/161/products/whatsapp-image-2024-04-26-at-10-47-04-1-328fa368bc38a0eba017141399258844-1024-1024.jpeg",
-    "bg": "#dfe9df",
+    "image": "assets/products/karseell-collagen-500/01.webp",
+    "bg": "#fbf4f8",
     "featured": true,
     "musaPick": true,
     "newDrop": true,
@@ -332,7 +332,12 @@
       "tratamiento"
     ],
     "favorites": false,
-    "sizes": []
+    "sizes": [],
+    "gallery": [
+      "assets/products/karseell-collagen-500/01.webp",
+      "assets/products/karseell-collagen-500/02.webp",
+      "assets/products/karseell-collagen-500/03.webp"
+    ]
   },
   {
     "id": "MUSA-A01-NEGRO",
