@@ -437,5 +437,109 @@
     "gallery": [
       "assets/products/brochas-verde/01.webp"
     ]
+  },
+  {
+    "id": "MUSA-B01",
+    "name": "Set de brochas mini - Verde",
+    "price": 9900,
+    "stock": 1,
+    "category": "Beauty",
+    "sub": "Estuche plegable con broche",
+    "description": "Set de brochas mini con estuche plegable y broche. Práctico para llevar en la cartera.",
+    "includes": [
+      "Set de brochas mini",
+      "Estuche plegable con broche"
+    ],
+    "image": "assets/products/brochas-mini/verde-01.webp",
+    "gallery": [],
+    "bg": "#dff0e4",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "digital": false,
+    "active": true,
+    "tags": [
+      "brochas",
+      "maquillaje",
+      "regalo"
+    ]
+  },
+  {
+    "id": "MUSA-B02",
+    "name": "Set de brochas mini - Celeste",
+    "price": 9900,
+    "stock": 1,
+    "category": "Beauty",
+    "sub": "Estuche plegable con broche",
+    "description": "Set de brochas mini con estuche plegable y broche. Práctico para llevar en la cartera.",
+    "includes": [
+      "Set de brochas mini",
+      "Estuche plegable con broche"
+    ],
+    "image": "assets/products/brochas-mini/celeste-01.webp",
+    "gallery": [],
+    "bg": "#dcebf7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "digital": false,
+    "active": false,
+    "tags": [
+      "brochas",
+      "maquillaje",
+      "regalo"
+    ]
+  },
+  {
+    "id": "MUSA-B03",
+    "name": "Set de brochas mini - Rosa",
+    "price": 9900,
+    "stock": 1,
+    "category": "Beauty",
+    "sub": "Estuche plegable con broche",
+    "description": "Set de brochas mini con estuche plegable y broche. Práctico para llevar en la cartera.",
+    "includes": [
+      "Set de brochas mini",
+      "Estuche plegable con broche"
+    ],
+    "image": "assets/products/brochas-mini/rosa-01.webp",
+    "gallery": [],
+    "bg": "#f9dfe8",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "digital": false,
+    "active": false,
+    "tags": [
+      "brochas",
+      "maquillaje",
+      "regalo"
+    ]
+  },
+  {
+    "id": "MUSA-B04",
+    "name": "Set de brochas mini - Salmón",
+    "price": 9900,
+    "stock": 1,
+    "category": "Beauty",
+    "sub": "Estuche plegable con broche",
+    "description": "Set de brochas mini con estuche plegable y broche. Práctico para llevar en la cartera.",
+    "includes": [
+      "Set de brochas mini",
+      "Estuche plegable con broche"
+    ],
+    "image": "assets/products/brochas-mini/salmon-01.webp",
+    "gallery": [],
+    "bg": "#fbe3d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "digital": false,
+    "active": false,
+    "tags": [
+      "brochas",
+      "maquillaje",
+      "regalo"
+    ]
   }
 ]
