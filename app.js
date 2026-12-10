@@ -94,7 +94,7 @@ function card(p){
     ${gallery}
     <div class="product-info digital-info">
       <div>
-        <div class="product-name">${p.digital?`<a href="producto/${slugify(p.name)}.html">${p.name}</a>`:p.name}</div>
+        <div class="product-name">${p.digital?`<a href="producto/${slugify(p.name)}.html">${p.name}</a>`:`<a href="producto/ficha.html?id=${p.id}">${p.name}</a>`}</div>
         <div class="product-sub">${p.sub}${p.pages ? ` · ${p.pages} páginas` : ""}</div>
       </div>
       <div class="product-price">${money(p.price)}</div>

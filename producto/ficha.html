@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff5ca8">
+  <meta name="robots" content="index,follow">
+  <title>Producto | MUSA</title>
+  <link rel="icon" href="../assets/musa-logo.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="site-page">
+  <header class="page-top">
+    <a href="../index.html" aria-label="MUSA inicio"><img src="../assets/musa-logo.png" alt="MUSA" height="44"></a>
+    <nav aria-label="Principal"><a href="../index.html#physical">Productos</a><a href="../index.html#club">MUSA CLUB</a><a href="https://wa.me/5493513394174?text=Hola%20MUSA%20%F0%9F%92%97%20Necesito%20ayuda" target="_blank" rel="noopener">Hablemos</a></nav>
+  </header>
+  <main class="page-wrap" id="ficha">
+    <p class="empty-results">Cargando producto…</p>
+  </main>
+  <footer class="page-footer">
+    <div><strong>MUSA</strong> · SHINE YOUR WAY ♡<br>Villa Allende, Córdoba, Argentina 🇦🇷</div>
+    <nav aria-label="Legal">
+      <a href="../terminos.html">Términos y condiciones</a>
+      <a href="../privacidad.html">Privacidad</a>
+      <a href="../medios-de-pago.html">Medios de pago</a>
+      <a href="../cambios-y-devoluciones.html">Cambios y devoluciones</a>
+      <a href="../arrepentimiento.html">Botón de arrepentimiento</a>
+      <a href="../libro-de-quejas.html">Libro de quejas</a>
+      <a href="mailto:hellomusa.store@gmail.com">hellomusa.store@gmail.com</a>
+    </nav>
+    <small>© 2026 MUSA — Todos los derechos reservados.</small>
+  </footer>
+  <script>
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money = n => new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:0}).format(n);
+    const id = new URLSearchParams(location.search).get('id');
+    const asset = s => /^https?:\/\//.test(s) ? s : '../' + s;
+
+    function showCover(btn, src) {
+      document.getElementById('coverImg').src = src;
+      document.querySelectorAll('.gallery-thumb').forEach(b => b.classList.toggle('is-active', b === btn));
+    }
+
+    fetch('../data/products.json', {cache: 'no-store'})
+      .then(r => r.json())
+      .then(list => {
+        const p = list.find(x => x.id === id && x.active);
+        const main = document.getElementById('ficha');
+        if (!p) {
+          main.innerHTML = '<p class="empty-results">Este producto no está disponible. <a href="../index.html#physical">Volver a la tienda</a></p>';
+          return;
+        }
+        document.title = p.name + ' | MUSA';
+        const gallery = p.gallery || (p.image ? [p.image] : []);
+        const soldOut = Number(p.stock) <= 0;
+        const stockText = soldOut ? 'Agotado' : (Number(p.stock) === 1 ? 'Última unidad' : `${p.stock} disponibles`);
+        main.innerHTML = `
+          <nav class="crumbs" aria-label="Migas de pan"><a href="../index.html">Inicio</a> › <a href="../index.html#physical">Productos</a> › <span>${esc(p.name)}</span></nav>
+          <section class="product-page">
+            <div class="product-page-media" style="background:${esc(p.bg || '#f3edf0')}">
+              <img id="coverImg" src="${esc(asset(p.image))}" alt="${esc(p.name)}">
+              ${gallery.length > 1 ? `<div class="product-gallery">${gallery.map((src, i) =>
+                `<button type="button" class="gallery-thumb${i === 0 ? ' is-active' : ''}" aria-label="Ver foto ${i + 1}" onclick="showCover(this,'${esc(asset(src))}')"><img src="${esc(asset(src))}" alt=""></button>`
+              ).join('')}</div>` : ''}
+            </div>
+            <div class="product-page-info">
+              <span class="product-badge-inline">${esc(p.badge || p.category)}</span>
+              <h1>${esc(p.name)}</h1>
+              <p class="product-page-sub">${esc(p.sub || '')}</p>
+              <p class="product-page-price">${money(p.price)}</p>
+              <p class="product-page-stock">${esc(stockText)}</p>
+              <p class="product-page-desc">${esc(p.description || '')}</p>
+              ${p.note ? `<p class="product-page-note"><strong>Importante:</strong> ${esc(p.note)}</p>` : ''}
+              <h2 class="product-page-h2">¿Qué incluye?</h2>
+              <ul class="product-includes">${(p.includes || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+              ${soldOut
+                ? '<button class="btn btn-pink product-buy" type="button" disabled>AGOTADO</button>'
+                : `<a class="btn btn-pink product-buy" href="../index.html?add=${esc(p.id)}#physical">AGREGAR A LA BOLSA ♡</a>`}
+              <p class="product-page-note"><a href="../cambios-y-devoluciones.html">Cambios y devoluciones</a> · <a href="../medios-de-pago.html">Medios de pago</a></p>
+            </div>
+          </section>`;
+      })
+      .catch(() => {
+        document.getElementById('ficha').innerHTML = '<p class="empty-results">No pudimos cargar el producto. Probá de nuevo en un momento ♡</p>';
+      });
+  </script>
+</body>
+</html>
