@@ -27,4 +27,19 @@ La entrega del PDF no se configura en este archivo. El backend usa las variables
 
 Para un producto físico completá también `stock`, `category`, `note` (aclaraciones importantes, por ejemplo qué no incluye) y las imágenes en `assets/products/`. Los costos internos no se cargan en este archivo porque es público.
 
+### Galería de fotos
+
+Para mostrar más fotos del mismo producto, agregá el campo `gallery` con la lista de rutas. La primera foto de la lista suele ser la portada, y `image` debe apuntar a la foto principal:
+
+```json
+"image": "assets/products/mi-producto/02.webp",
+"gallery": [
+  "assets/products/mi-producto/01.webp",
+  "assets/products/mi-producto/02.webp"
+]
+```
+
+- Si `gallery` tiene una sola foto o no existe, la tarjeta no muestra miniaturas.
+- Usá `.webp` de hasta 1200 px de ancho para que la página cargue rápido.
+
 Los campos de peso y dimensiones pueden volver a utilizarse para futuras cotizaciones con Correo Argentino, Andreani o PUDO.
