@@ -71,17 +71,27 @@ function getVisibleProducts(){
 
 function slugify(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 
+function swapCover(btn,src){
+  const cover=btn.closest('.product-card').querySelector('.product-cover');
+  if(cover) cover.src=src;
+  btn.parentElement.querySelectorAll('.gallery-thumb').forEach(b=>b.classList.toggle('is-active',b===btn));
+}
+
 function card(p){
   const isPhysical=!p.digital;
   const image=p.image
     ? `<img class="product-cover" src="${p.image}" alt="${p.name}" loading="lazy">`
     : `<div class="product-placeholder" aria-label="${p.name}"><span>${p.category==="Beauty"?"♡":"◉"}</span></div>`;
+  const gallery=(p.gallery||[]).length>1
+    ? `<div class="product-gallery" aria-label="Más fotos de ${p.name}">${p.gallery.map((src,i)=>`<button type="button" class="gallery-thumb${i===0?' is-active':''}" aria-label="Ver foto ${i+1}" onclick="swapCover(this,'${src}')"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div>`
+    : "";
   return `<article class="product-card ${isPhysical?"physical-product-card":"digital-product-card"}">
     <div class="product-image" style="background:${p.bg||'#f3edf0'}">
       <span class="product-badge">${p.badge||p.category}</span>
       <button class="product-like ${p.favorite?'is-favorite':''}" aria-label="${p.favorite?'Quitar de favoritos':'Agregar a favoritos'}" onclick="toggleFavorite('${p.id}')">${p.favorite?'♥':'♡'}</button>
       ${image}
     </div>
+    ${gallery}
     <div class="product-info digital-info">
       <div>
         <div class="product-name">${p.digital?`<a href="producto/${slugify(p.name)}.html">${p.name}</a>`:p.name}</div>
