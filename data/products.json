@@ -420,7 +420,7 @@
       "Color verde"
     ],
     "digital": false,
-    "active": true,
+    "active": false,
     "image": "assets/products/brochas-verde/01.webp",
     "bg": "#eef6f1",
     "featured": false,
