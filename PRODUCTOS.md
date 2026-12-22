@@ -60,3 +60,9 @@ La tienda junta las variantes en una sola tarjeta con botones de color. Si una v
 ## Costos
 
 Los costos y márgenes **no** van en este repositorio, porque es público. Están en el panel privado de stock (Google Sheet de Musa).
+
+## Portada (carrusel de nuevos ingresos)
+
+El carrusel de la portada y la sección "Regalos por precio" se arman solos desde `data/products.json`.
+Para cambiar qué productos salen en el carrusel, editá la lista `HERO_SLIDES` en `app.js` (código del producto o de su grupo + etiqueta).
+Solo aparecen productos activos, con foto y con stock.
