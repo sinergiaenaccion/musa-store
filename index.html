@@ -14,7 +14,7 @@
 </head>
 <body>
   <div class="announcement">
-    <span>✦ MUSA</span><i></i>
+    <span>🎄 NAVIDAD Y REYES EN MUSA</span><i></i>
     <span>10% OFF EN TU PRIMERA COMPRA</span><i></i>
     <span>♡ COMPRA ONLINE</span>
   </div>
@@ -39,26 +39,28 @@
   </header>
 
   <main id="top">
-    <section class="hero musa-hero">
+    <section class="hero musa-hero xmas-hero">
+      <div class="xmas-lights" aria-hidden="true"></div>
+      <div class="xmas-snow" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow">MUSA · ELEGIDOS PARA VOS ♡</p>
-        <h1>Calor que<br><em>te abraza.</em> ✦</h1>
-        <p class="hero-text">Nuestra almohada térmica con diseño de gatito, para tus días de frío. Y pequeños favoritos para acompañarte todos los días.</p>
+        <p class="eyebrow">NUEVOS INGRESOS · NAVIDAD Y REYES 🎄</p>
+        <h1>Regalos que<br><em>brillan.</em> ✦</h1>
+        <p class="hero-text">Llegaron joyas doradas, satén para dormir, mini imprescindibles para la cartera y básicos de verano. Hay pocas unidades de cada color.</p>
         <div class="hero-actions">
-          <a class="btn btn-pink" href="producto/ficha.html?id=MUSA-F02">VER LA ALMOHADA ♡</a>
-          <a class="hero-secondary-link" href="#physical">VER MUSA SELECT ♡</a>
+          <a class="btn btn-pink" href="#new">VER LO NUEVO ♡</a>
+          <a class="hero-secondary-link" href="#regalos">IDEAS PARA REYES ✦</a>
         </div>
-        <div class="hero-microcopy"><span>♡ 10% OFF de bienvenida</span><span>♡ Pagá con Mercado Pago</span><span>♡ Compra online</span></div>
+        <div class="hero-microcopy"><span>♡ Regalos desde $ 4.900</span><span>♡ 10% OFF de bienvenida</span><span>♡ Pagá con Mercado Pago</span></div>
       </div>
-      <div class="hero-art musa-hero-art musa-lifestyle-art" aria-label="Jóvenes disfrutando su estilo">
-        <div class="musa-hero-glow"></div>
-        <img class="musa-hero-lifestyle" src="assets/products/almohada-gatito/02.webp" alt="Mujer descansando con la almohada térmica con diseño de gatito" loading="eager">
-        <div class="musa-hero-note">MUSA PICKS ♡<br><small>elegidos para vos</small></div>
-        <div class="musa-hero-sparkle sparkle-one">✦</div>
-        <div class="musa-hero-sparkle sparkle-two">✧</div>
-        <div class="musa-hero-sparkle sparkle-three">♡</div>
-        <div class="musa-hero-3d-heart">♡</div>
-        <div class="musa-hero-3d-star">✦</div>
+      <div class="hero-art xmas-carousel" id="heroCarousel" role="region" aria-roledescription="carrusel" aria-label="Nuevos ingresos de MUSA">
+        <div class="xc-ribbon" aria-hidden="true">NEW IN ✦ NAVIDAD</div>
+        <div class="xc-track" id="heroTrack" tabindex="0"></div>
+        <button class="xc-arrow xc-prev" type="button" aria-label="Producto anterior" onclick="heroGo(-1)">‹</button>
+        <button class="xc-arrow xc-next" type="button" aria-label="Producto siguiente" onclick="heroGo(1)">›</button>
+        <div class="xc-dots" id="heroDots"></div>
+        <span class="xc-deco xc-deco-1" aria-hidden="true">✦</span>
+        <span class="xc-deco xc-deco-2" aria-hidden="true">❄</span>
+        <span class="xc-deco xc-deco-3" aria-hidden="true">🎁</span>
       </div>
     </section>
 
@@ -98,22 +100,10 @@
     <section class="section new-in-section" id="new">
       <div class="section-head">
         <div><p class="eyebrow">NEW IN ✦</p><h2>Lo nuevo de <em>MUSA.</em></h2></div>
-        <a class="text-link" href="#shop">VER TODO →</a>
+        <a class="text-link" href="#physical">VER TODO →</a>
       </div>
-      <div class="new-in-grid">
-        <a class="new-in-card new-in-main" href="#shop">
-          <img src="assets/digital/glow_up_kit.svg" alt="Workbook Glow Up" loading="lazy">
-          <div><span>BEST SELLER ✦</span><strong>GLOW UP</strong><small>Tu reset empieza acá.</small></div>
-        </a>
-        <a class="new-in-card" href="#shop">
-          <img src="assets/digital/study_girl_kit.svg" alt="Workbook Study Girl" loading="lazy">
-          <div><span>STUDY EDIT</span><strong>STUDY GIRL</strong><small>Organizá tus ideas y tu estudio.</small></div>
-        </a>
-        <a class="new-in-card" href="#shop">
-          <img src="assets/digital/my_life_planner.svg" alt="My Life Planner" loading="lazy">
-          <div><span>NEW DROP</span><strong>MY LIFE PLANNER</strong><small>Tu vida, a tu manera.</small></div>
-        </a>
-      </div>
+      <p class="musa-picks-lead">Recién llegados para Navidad y Reyes. Pocas unidades de cada color ♡</p>
+      <div class="product-grid new-in-products" id="newInProducts" aria-label="Nuevos ingresos"></div>
     </section>
 
     <section class="section digital-intro" id="collection">
@@ -129,14 +119,15 @@
       </div>
     </section>
 
-    <section class="section gift-section" id="regalos">
-      <p class="eyebrow">IDEAS PARA REGALAR ♡</p>
-      <h2>Un detalle <em>que abraza.</em></h2>
-      <div class="gift-grid">
-        <a class="gift-card" href="producto/ficha.html?id=MUSA-F02"><img src="assets/products/almohada-gatito/07.webp" alt="" loading="lazy"><strong>Almohada térmica gatito</strong><span>$ 89.900</span></a>
-        <a class="gift-card" href="producto/workbook-bestie.html"><img src="assets/digital/bestie_kit.svg" alt="" loading="lazy"><strong>Workbook Bestie</strong><span>$ 4.990</span></a>
-        <a class="gift-card" href="producto/workbook-agradecimiento.html"><img src="assets/digital/agradecimiento.svg" alt="" loading="lazy"><strong>Workbook Agradecimiento</strong><span>$ 4.990</span></a>
+    <section class="section gift-section xmas-gift" id="regalos">
+      <p class="eyebrow">IDEAS PARA REYES 🎁</p>
+      <h2>Regalos por <em>precio.</em></h2>
+      <div class="gift-tabs" role="tablist" aria-label="Elegí un rango de precio">
+        <button class="filter-chip active" role="tab" aria-selected="true" onclick="renderGifts(7000,this)">Hasta $ 7.000</button>
+        <button class="filter-chip" role="tab" aria-selected="false" onclick="renderGifts(10000,this)">Hasta $ 10.000</button>
+        <button class="filter-chip" role="tab" aria-selected="false" onclick="renderGifts(Infinity,this)">Para lucirse</button>
       </div>
+      <div class="gift-grid" id="giftGrid"></div>
     </section>
 
     <section class="section digital-section physical-section" id="physical">

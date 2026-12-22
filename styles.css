@@ -2063,3 +2063,85 @@ footer{background:#fff;padding:65px 7vw 20px}.footer-main{display:grid;grid-temp
 .variant-chip:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 .product-page .variant-chips{margin:6px 0 14px}
 .product-page .variant-chip{font-size:12px;padding:8px 14px;text-decoration:none;display:inline-flex;align-items:center}
+
+/* ===== Portada navideña ===== */
+.xmas-hero{position:relative;background:radial-gradient(circle at 85% 15%,rgba(255,214,102,.28),transparent 34%),radial-gradient(circle at 10% 90%,rgba(46,125,84,.10),transparent 38%),linear-gradient(135deg,#fffaf3 0%,#fff0f6 55%,#fdf3e3 100%);padding-top:80px}
+.xmas-hero .hero-copy{position:relative;z-index:2}
+.xmas-hero h1 em{color:#c9184a}
+.xmas-lights{position:absolute;left:0;right:0;top:0;height:34px;z-index:1;pointer-events:none;
+  background:
+   radial-gradient(circle at 20px 22px,#ff5ca8 0 6px,transparent 7px) 0 0/160px 34px repeat-x,
+   radial-gradient(circle at 60px 26px,#f5b82e 0 6px,transparent 7px) 0 0/160px 34px repeat-x,
+   radial-gradient(circle at 100px 22px,#d62839 0 6px,transparent 7px) 0 0/160px 34px repeat-x,
+   radial-gradient(circle at 140px 26px,#2e9e63 0 6px,transparent 7px) 0 0/160px 34px repeat-x;
+  animation:xmasTwinkle 2.4s ease-in-out infinite}
+.xmas-lights:before{content:'';position:absolute;left:0;right:0;top:12px;height:12px;border-bottom:1.5px solid rgba(37,35,49,.25);border-radius:0 0 50% 50%/0 0 100% 100%;background:transparent}
+@keyframes xmasTwinkle{0%,100%{filter:brightness(1) drop-shadow(0 0 4px rgba(255,214,102,.6))}50%{filter:brightness(1.25) drop-shadow(0 0 9px rgba(255,92,168,.7))}}
+.xmas-snow{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.xmas-snow:before,.xmas-snow:after{content:'';position:absolute;left:0;right:0;top:-100%;height:200%;
+  background-image:radial-gradient(circle,rgba(245,184,46,.55) 0 2px,transparent 3px),radial-gradient(circle,rgba(255,92,168,.35) 0 1.5px,transparent 2.5px),radial-gradient(circle,rgba(255,255,255,.95) 0 2.5px,transparent 3.5px);
+  background-size:180px 180px,130px 130px,220px 220px;background-position:0 0,40px 60px,90px 20px;animation:xmasFall 22s linear infinite;opacity:.8}
+.xmas-snow:after{background-size:260px 260px,200px 200px,300px 300px;animation-duration:34s;opacity:.55}
+@keyframes xmasFall{to{transform:translateY(50%)}}
+
+.xmas-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.xmas-hero>*{min-width:0}
+.xmas-hero:after{opacity:.35;z-index:0}
+.xmas-carousel{position:relative;z-index:2;min-height:470px;display:block;padding:34px 0 46px;width:100%;min-width:0;overflow:hidden}
+.xc-ribbon{position:absolute;top:6px;left:50%;transform:translateX(-50%) rotate(-2deg);z-index:4;background:#c9184a;color:#fff;font-size:10px;font-weight:800;letter-spacing:.18em;padding:8px 16px;border-radius:999px;box-shadow:0 8px 18px rgba(201,24,74,.28);white-space:nowrap}
+.xc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:32px;outline:none}
+.xc-track::-webkit-scrollbar{display:none}
+.xc-track:focus-visible{box-shadow:0 0 0 3px var(--pink)}
+.xc-slide{position:relative;flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;padding:14px 50px 6px}
+.xc-photo{position:relative;width:min(340px,100%);aspect-ratio:1/1;background:#fff;border-radius:28px;padding:12px;box-shadow:16px 18px 0 rgba(201,24,74,.10),0 26px 50px rgba(37,35,49,.14);transform:rotate(-2deg);transition:transform .35s}
+.xc-slide:nth-child(even) .xc-photo{transform:rotate(2deg)}
+.xc-slide:hover .xc-photo{transform:rotate(0) scale(1.02)}
+.xc-photo img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+.xc-photo:after{content:'';position:absolute;inset:5px;border:1.5px dashed rgba(245,184,46,.7);border-radius:24px;pointer-events:none}
+.xc-badge{position:absolute;top:-10px;left:-10px;background:var(--pink);color:#fff;font-size:10px;font-weight:800;letter-spacing:.1em;padding:7px 12px;border-radius:999px;box-shadow:0 6px 14px rgba(244,63,145,.3);z-index:2}
+.xc-price{position:absolute;right:-14px;bottom:-14px;width:82px;height:82px;border-radius:50%;background:#ffd84d;color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px;transform:rotate(10deg);box-shadow:0 10px 20px rgba(37,35,49,.16);z-index:2;text-align:center;line-height:1}
+.xc-info{text-align:center;margin-top:24px;max-width:340px}
+.xc-info small{display:block;font-size:10px;letter-spacing:.2em;color:#b98522;font-weight:800;text-transform:uppercase}
+.xc-info strong{display:block;font-family:'Playfair Display',serif;font-size:24px;line-height:1.15;margin:6px 0}
+.xc-info em{font-style:normal;font-size:11px;font-weight:700;color:var(--hot);letter-spacing:.06em}
+.xc-arrow{position:absolute;top:44%;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 8px 18px rgba(37,35,49,.14);display:grid;place-items:center;transition:.2s}
+.xc-arrow:hover{background:var(--ink);color:#fff}
+.xc-arrow:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.xc-prev{left:0}.xc-next{right:0}
+.xc-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:7px;z-index:3;flex-wrap:wrap;padding:0 30px}
+.xc-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(37,35,49,.2);cursor:pointer;transition:.25s}
+.xc-dots button.active{width:24px;background:#c9184a}
+.xc-deco{position:absolute;z-index:1;pointer-events:none;font-size:26px;color:#f5b82e;animation:xcFloat 5s ease-in-out infinite}
+.xc-deco-1{top:60px;left:8%}.xc-deco-2{top:40%;right:6%;color:#9cc5e8;font-size:22px;animation-delay:1.2s}.xc-deco-3{bottom:80px;left:6%;font-size:24px;animation-delay:2.4s}
+@keyframes xcFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(8deg)}}
+
+.new-in-extra{display:none}
+.new-in-products.show-all .new-in-extra{display:block}
+.new-in-more{display:flex;justify-content:center;margin-top:30px}
+
+.xmas-gift{background:linear-gradient(180deg,#fff 0%,#fff3f7 100%);text-align:center}
+.xmas-gift .gift-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.xmas-gift .gift-grid{grid-template-columns:repeat(4,1fr);text-align:left}
+.xmas-gift .gift-card{position:relative}
+.xmas-gift .gift-card:before{content:'🎁';position:absolute;top:22px;right:22px;font-size:18px;z-index:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
+
+@media(max-width:900px){
+  .xmas-hero{padding-top:70px;grid-template-columns:minmax(0,1fr)}
+  .xmas-carousel{min-height:440px}
+  .xmas-gift .gift-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .xmas-hero h1{font-size:44px}
+  .xc-slide{padding:14px 34px 6px}
+  .xc-photo{width:min(270px,100%)}
+  .xc-price{width:68px;height:68px;font-size:13px;right:-8px;bottom:-8px}
+  .xc-info strong{font-size:20px}
+  .xc-arrow{width:36px;height:36px;font-size:22px}
+  .xmas-carousel{min-height:420px}
+  .xmas-gift .gift-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .xmas-gift .gift-card strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .xmas-lights,.xmas-snow:before,.xmas-snow:after,.xc-deco{animation:none}
+  .xc-track{scroll-behavior:auto}
+}

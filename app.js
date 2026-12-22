@@ -13,6 +13,7 @@ async function loadProducts(){
   products = (await response.json()).filter(p=>p.active);
   syncFavorites();
   renderCatalog();
+  renderHome();
   renderBag();
   const addId=new URLSearchParams(location.search).get('add');
   if(addId && products.some(p=>p.id===addId)){
@@ -588,3 +589,86 @@ loadProducts().catch(error=>{
   const END=new Date('2026-10-19T20:00:00-03:00');
   if(new Date()<END) banner.hidden=false;
 })();
+
+
+/* Portada de Navidad y Reyes: carrusel, nuevos ingresos e ideas de regalo.
+   Todo sale de data/products.json, así precios y stock quedan siempre al día. */
+const HERO_SLIDES = [
+  ['MUSA-J01','Joyas doradas'],['MUSA-G01','Para dormir'],['MUSA-E01','Para la cartera'],
+  ['MUSA-PF01','Para la cartera'],['MUSA-A02','30 pares'],['MUSA-L01','Para el verano'],
+  ['MUSA-P01','Set de 5'],['MUSA-PL01','Con espejo'],['MUSA-C01','Satén'],
+  ['MUSA-TR01','Para el calor'],['MUSA-J02','Set de 5'],['MUSA-F02','Calor que abraza'],['MUSA-D01','Digital']
+];
+const NEW_IN = ['MUSA-J01','MUSA-G01','MUSA-E01','MUSA-PF01','MUSA-A02','MUSA-L01','MUSA-PL01','MUSA-C01','MUSA-P01','MUSA-TR01','MUSA-J02','MUSA-H01','MUSA-A03','MUSA-J03','MUSA-P02','MUSA-AJ01','MUSA-HP01-ROSA'];
+const GIFT_IDS = ['MUSA-P02','MUSA-AJ01','MUSA-PF01','MUSA-G01','MUSA-C01','MUSA-J03','MUSA-A03','MUSA-TR01','MUSA-PL01','MUSA-E01','MUSA-H01','MUSA-L01','MUSA-P01','MUSA-J02','MUSA-A02','MUSA-J01','MUSA-HP01-ROSA'];
+let heroIndex = 0, heroTimer = null;
+
+function findMain(key){
+  const list = products.filter(p => (p.group === key || p.id === key) && p.image);
+  return list.find(p => Number(p.stock) > 0 || p.digital) || list[0] || null;
+}
+function baseName(p){ return p.name.replace(/\s+[—-]\s+.*$/,''); }
+function fichaUrl(p){ return p.digital ? `producto/${slugify(p.name)}.html` : `producto/ficha.html?id=${encodeURIComponent(p.id)}`; }
+
+function renderHome(){
+  renderHeroCarousel();
+  const newIn = document.querySelector('#newInProducts');
+  if(newIn){
+    const ids = new Set();
+    NEW_IN.forEach(k => products.filter(p => p.group === k || p.id === k).forEach(p => ids.add(p.id)));
+    renderGrid('#newInProducts', products.filter(p => ids.has(p.id)).slice(0, 40));
+    [...newIn.children].slice(8).forEach(el => el.classList.add('new-in-extra'));
+    if(newIn.children.length > 8) newIn.insertAdjacentHTML('afterend','<div class="new-in-more"><button class="btn btn-dark" type="button" onclick="this.parentElement.remove();document.querySelectorAll(\'.new-in-extra\').forEach(e=>e.classList.remove(\'new-in-extra\'))">VER TODOS LOS NUEVOS ♡</button></div>');
+  }
+  renderGifts(7000, document.querySelector('.gift-tabs .filter-chip'));
+}
+
+function renderHeroCarousel(){
+  const track = document.querySelector('#heroTrack');
+  const dots = document.querySelector('#heroDots');
+  if(!track) return;
+  const slides = HERO_SLIDES.map(([k, tag]) => [findMain(k), tag]).filter(([p]) => p);
+  track.innerHTML = slides.map(([p, tag], i) => `
+    <a class="xc-slide" href="${fichaUrl(p)}" aria-roledescription="diapositiva" aria-label="${i+1} de ${slides.length}: ${baseName(p)}">
+      <div class="xc-photo"><img src="${p.image}" alt="${baseName(p)}" ${i ? 'loading="lazy"' : 'loading="eager"'}>
+        <span class="xc-badge">${p.digital ? 'DIGITAL ♡' : (p.group || p.id).startsWith('MUSA-F02') ? 'FAVORITO ♡' : 'NUEVO ✦'}</span>
+        <span class="xc-price">${money(p.price)}</span></div>
+      <div class="xc-info"><small>${tag}</small><strong>${baseName(p)}</strong><em>Ver producto →</em></div>
+    </a>`).join('');
+  if(dots) dots.innerHTML = slides.map((_, i) => `<button type="button" class="xc-dot${i ? '' : ' active'}" aria-label="Ver producto ${i+1}" onclick="heroGo(${i}, true)"></button>`).join('');
+  let ticking = false;
+  track.addEventListener('scroll', () => {
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      heroIndex = Math.round(track.scrollLeft / track.clientWidth);
+      document.querySelectorAll('.xc-dot').forEach((d, i) => d.classList.toggle('active', i === heroIndex));
+      ticking = false;
+    });
+  }, { passive: true });
+  const box = document.querySelector('#heroCarousel');
+  ['mouseenter','touchstart','focusin'].forEach(ev => box.addEventListener(ev, stopHero, { passive: true }));
+  box.addEventListener('mouseleave', startHero);
+  startHero();
+}
+function heroGo(n, absolute){
+  const track = document.querySelector('#heroTrack');
+  if(!track || !track.children.length) return;
+  const total = track.children.length;
+  heroIndex = absolute ? n : (heroIndex + n + total) % total;
+  track.scrollTo({ left: heroIndex * track.clientWidth, behavior: 'smooth' });
+}
+function startHero(){
+  stopHero();
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  heroTimer = setInterval(() => heroGo(1), 3800);
+}
+function stopHero(){ if(heroTimer){ clearInterval(heroTimer); heroTimer = null; } }
+
+function renderGifts(max, btn){
+  const grid = document.querySelector('#giftGrid');
+  if(!grid) return;
+  document.querySelectorAll('.gift-tabs .filter-chip').forEach(b => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+  const min = max === Infinity ? 10001 : (max === 10000 ? 7001 : 0);
+  const list = GIFT_IDS.map(findMain).filter(p => p && p.price >= min && p.price <= max);
+  grid.innerHTML = list.map(p => `<a class="gift-card" href="${fichaUrl(p)}"><img src="${p.image}" alt="" loading="lazy"><strong>${baseName(p)}</strong><span>${money(p.price)}</span></a>`).join('');
+}
