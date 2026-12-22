@@ -43,3 +43,20 @@ Para mostrar más fotos del mismo producto, agregá el campo `gallery` con la li
 - Usá `.webp` de hasta 1200 px de ancho para que la página cargue rápido.
 
 Los campos de peso y dimensiones pueden volver a utilizarse para futuras cotizaciones con Correo Argentino, Andreani o PUDO.
+## Variantes (color o modelo)
+
+Cada color o modelo es una fila propia en `data/products.json`, con su `id`, `price` y `stock`. Las variantes de un mismo producto comparten estos campos:
+
+- `group`: el id base del producto (por ejemplo `MUSA-G01`).
+- `variantType`: `Color` o `Modelo`.
+- `variantLabel`: lo que ve la clienta en el botón (por ejemplo `Rosa`).
+
+La tienda junta las variantes en una sola tarjeta con botones de color. Si una variante tiene `stock: 0`, aparece tachada y no se puede agregar a la bolsa. Para publicar una variante, poné `active: true`.
+
+## Mercado Pago lee este mismo archivo
+
+`api/create-preference.js` toma el nombre, el precio y el stock desde `data/products.json`. Cualquier producto activo se puede pagar con Mercado Pago sin tocar ese archivo, y nunca se cobra más unidades que el stock cargado.
+
+## Costos
+
+Los costos y márgenes **no** van en este repositorio, porque es público. Están en el panel privado de stock (Google Sheet de Musa).

@@ -1,15 +1,18 @@
-const PRODUCTS = {
-  "MUSA-D01": { name: "Workbook Glow Up", price: 4990 },
-  "MUSA-D02": { name: "Workbook Study Girl", price: 4990 },
-  "MUSA-D03": { name: "Workbook Sunday Reset", price: 4990 },
-  "MUSA-D04": { name: "Workbook Bestie", price: 4990 },
-  "MUSA-D05": { name: "Workbook Money Girl", price: 4990 },
-  "MUSA-D06": { name: "My Life Planner", price: 6990 },
-  "MUSA-D07": { name: "Workbook Agradecimiento", price: 4990 },
-  "MUSA-D08": { name: "Workbook Relax", price: 4990 },
-  "MUSA-F01": { name: "Máscara Karseell Collagen 500 g", price: 26000, physical: true },
-  "MUSA-A01": { name: "Auriculares Estéreo Inalámbricos Hi-Fi P9", price: 39900, physical: true }
-};
+// El catálogo sale de data/products.json, así cada producto nuevo (y cada variante)
+// se puede pagar con Mercado Pago sin tocar este archivo. El precio y el stock
+// siempre se toman del catálogo, nunca de lo que manda el navegador.
+const CATALOG = require("../data/products.json");
+
+function getProduct(id) {
+  const p = CATALOG.find(x => x.id === id && x.active);
+  if (!p) return null;
+  return {
+    name: p.variantLabel ? `${p.name} · ${p.variantLabel}` : p.name,
+    price: Number(p.price),
+    physical: !p.digital,
+    stock: p.digital ? 10 : Math.max(0, Number(p.stock) || 0)
+  };
+}
 
 const COUPONS = {
   MUSAWEEK: { discount: 0.20, start: "2026-10-03T00:00:00-03:00", end: "2026-10-12T00:00:00-03:00" },
@@ -63,11 +66,14 @@ module.exports = async (req, res) => {
   try {
     const rawItems = Array.isArray(req.body?.items) ? req.body.items : [];
     const items = rawItems
-      .map(item => ({ productId: String(item.id || ""), quantity: Math.max(1, Math.min(10, Number(item.qty) || 1)) }))
-      .filter(item => PRODUCTS[item.productId]);
+      .map(item => ({ productId: String(item.id || ""), product: getProduct(String(item.id || "")), qty: Number(item.qty) || 1 }))
+      .filter(item => item.product && item.product.price > 0 && item.product.stock > 0)
+      .map(item => ({ productId: item.productId, product: item.product, quantity: Math.max(1, Math.min(10, item.product.stock, item.qty)) }));
+
+    if (items.length < rawItems.length) return json(res, 409, { error: "Algún producto de tu bolsa ya no está disponible. Revisá la bolsa y probá de nuevo. ♡" });
 
     if (!items.length) return json(res, 400, { error: "No hay productos válidos." });
-    const hasPhysical = items.some(item => PRODUCTS[item.productId].physical);
+    const hasPhysical = items.some(item => item.product.physical);
 
     const couponCode = String(req.body?.coupon || "").trim().toUpperCase();
     const buyerEmail = String(req.body?.buyerEmail || "").trim().toLowerCase();
@@ -78,12 +84,12 @@ module.exports = async (req, res) => {
       if (!welcome.ok) return json(res, 403, { error: welcome.error });
     }
 
-    const subtotal = items.reduce((sum, item) => sum + PRODUCTS[item.productId].price * item.quantity, 0);
+    const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
     const discount = coupon ? Math.round(subtotal * coupon.discount) : 0;
     const total = subtotal - discount;
 
     const mpItems = items.map(item => {
-      const product = PRODUCTS[item.productId];
+      const product = item.product;
       return {
         id: item.productId,
         title: product.name,

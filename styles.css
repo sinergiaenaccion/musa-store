@@ -2050,3 +2050,16 @@ footer{background:#fff;padding:65px 7vw 20px}.footer-main{display:grid;grid-temp
 .gift-card strong{display:block;font-size:17px;margin-bottom:4px}
 .gift-card span{color:#d6336c;font-weight:700}
 @media(max-width:700px){.gift-grid{grid-template-columns:1fr}}
+
+/* Variantes (color o modelo) */
+.variant-picker{margin:10px 7px 0;display:grid;gap:7px}
+.variant-title{font-size:10px;color:var(--muted);letter-spacing:.04em}
+.variant-title b{color:var(--ink);font-weight:800}
+.variant-chips{display:flex;flex-wrap:wrap;gap:6px}
+.variant-chip{border:1px solid #e5d6de;background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:10px;font-weight:700;color:var(--ink);cursor:pointer;min-height:32px}
+.variant-chip:hover{border-color:var(--pink)}
+.variant-chip.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+.variant-chip.is-out{opacity:.45;text-decoration:line-through}
+.variant-chip:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.product-page .variant-chips{margin:6px 0 14px}
+.product-page .variant-chip{font-size:12px;padding:8px 14px;text-decoration:none;display:inline-flex;align-items:center}

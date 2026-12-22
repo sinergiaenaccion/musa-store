@@ -50,12 +50,13 @@
           main.innerHTML = '<p class="empty-results">Este producto no está disponible. <a href="../index.html#physical">Volver a la tienda</a></p>';
           return;
         }
-        document.title = p.name + ' | MUSA';
+        const variants = p.group ? list.filter(x => x.group === p.group && x.active) : [];
+        document.title = p.name + (p.variantLabel ? ' · ' + p.variantLabel : '') + ' | MUSA';
         const gallery = p.gallery || (p.image ? [p.image] : []);
         const soldOut = Number(p.stock) <= 0;
         const stockText = soldOut ? 'Agotado' : (Number(p.stock) === 1 ? 'Última unidad' : `${p.stock} disponibles`);
         main.innerHTML = `
-          <nav class="crumbs" aria-label="Migas de pan"><a href="../index.html">Inicio</a> › <a href="../index.html#physical">Productos</a> › <span>${esc(p.name)}</span></nav>
+          <nav class="crumbs" aria-label="Migas de pan"><a href="../index.html">Inicio</a> › <a href="../index.html#physical">Productos</a> › <span>${esc(p.name)}${p.variantLabel ? ' · ' + esc(p.variantLabel) : ''}</span></nav>
           <section class="product-page">
             <div class="product-page-media" style="background:${esc(p.bg || '#f3edf0')}">
               <img id="coverImg" src="${esc(asset(p.image))}" alt="${esc(p.name)}">
@@ -68,6 +69,9 @@
               <h1>${esc(p.name)}</h1>
               <p class="product-page-sub">${esc(p.sub || '')}</p>
               <p class="product-page-price">${money(p.price)}</p>
+              ${variants.length > 1 ? `<p class="product-page-sub">${esc(p.variantType || 'Variante')}: <strong>${esc(p.variantLabel || '')}</strong></p><div class="variant-chips">${variants.map(v =>
+                `<a class="variant-chip${v.id === p.id ? ' is-active' : ''}${Number(v.stock) <= 0 ? ' is-out' : ''}" href="ficha.html?id=${encodeURIComponent(v.id)}" aria-current="${v.id === p.id ? 'true' : 'false'}">${esc(v.variantLabel)}</a>`
+              ).join('')}</div>` : ''}
               <p class="product-page-stock">${esc(stockText)}</p>
               <p class="product-page-desc">${esc(p.description || '')}</p>
               ${p.note ? `<p class="product-page-note"><strong>Importante:</strong> ${esc(p.note)}</p>` : ''}

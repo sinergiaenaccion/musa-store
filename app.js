@@ -70,6 +70,32 @@ function getVisibleProducts(){
   return list;
 }
 
+function displayName(p){return p.variantLabel?`${p.name} · ${p.variantLabel}`:p.name}
+function variantsOf(p){const key=p.group||p.id;return products.filter(x=>(x.group||x.id)===key)}
+function groupVariants(list){
+  const seen=new Map();
+  list.forEach(p=>{const key=p.group||p.id;if(!seen.has(key)) seen.set(key,p);});
+  return [...seen.values()].map(first=>{
+    const all=variantsOf(first);
+    const visible=list.filter(x=>(x.group||x.id)===(first.group||first.id));
+    const main=visible.find(x=>x.stock>0)||visible[0];
+    return {main,all};
+  });
+}
+function selectVariant(btn){
+  const v=products.find(p=>p.id===btn.dataset.id);
+  if(!v) return;
+  const cardEl=btn.closest('.product-card');
+  cardEl.querySelectorAll('.variant-chip').forEach(b=>{const on=b===btn;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  const label=cardEl.querySelector('.variant-current'); if(label) label.textContent=v.variantLabel;
+  const price=cardEl.querySelector('.product-price'); if(price) price.textContent=money(v.price);
+  const cover=cardEl.querySelector('.product-cover'); if(cover&&v.image) cover.src=v.image;
+  const pill=cardEl.querySelector('.stock-pill');
+  if(pill){pill.hidden=!(v.stock>0&&v.stock<=3);pill.textContent=v.stock===1?'ÚLTIMA UNIDAD':`${v.stock} DISPONIBLES`;}
+  const add=cardEl.querySelector('.add-btn'); if(add){add.dataset.id=v.id;add.disabled=v.stock<=0;add.textContent=v.stock<=0?'AGOTADO':'AGREGAR A LA BOLSA ♡';}
+  const link=cardEl.querySelector('.product-name a'); if(link&&!v.digital) link.href=`producto/ficha.html?id=${v.id}`;
+}
+
 function slugify(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 
 function swapCover(btn,src){
@@ -78,7 +104,8 @@ function swapCover(btn,src){
   btn.parentElement.querySelectorAll('.gallery-thumb').forEach(b=>b.classList.toggle('is-active',b===btn));
 }
 
-function card(p){
+function card(p,variants){
+  variants=variants||variantsOf(p);
   const isPhysical=!p.digital;
   const image=p.image
     ? `<img class="product-cover" src="${p.image}" alt="${p.name}" loading="lazy">`
@@ -100,7 +127,8 @@ function card(p){
       </div>
       <div class="product-price">${money(p.price)}</div>
     </div>
-    ${isPhysical && p.stock <= 3 ? `<div class="stock-pill">${p.stock === 1 ? "ÚLTIMA UNIDAD" : `${p.stock} DISPONIBLES`}</div>` : ""}
+    ${variants.length>1?`<div class="variant-picker"><span class="variant-title">${p.variantType||'Variante'}: <b class="variant-current">${p.variantLabel||''}</b></span><div class="variant-chips" role="group" aria-label="Elegí ${String(p.variantType||'variante').toLowerCase()}">${variants.map(v=>`<button type="button" class="variant-chip${v.id===p.id?' is-active':''}${v.stock<=0?' is-out':''}" data-id="${v.id}" aria-pressed="${v.id===p.id}" onclick="selectVariant(this)">${v.variantLabel}</button>`).join('')}</div></div>`:''}
+    ${isPhysical ? `<div class="stock-pill"${p.stock>0&&p.stock<=3?'':' hidden'}>${p.stock === 1 ? "ÚLTIMA UNIDAD" : `${p.stock} DISPONIBLES`}</div>` : ""}
     <p class="product-description">${p.description}</p>
     ${isPhysical ? `
       <details class="product-details physical-details">
@@ -116,13 +144,13 @@ function card(p){
         <ul>${(p.includes||[]).map(item=>`<li>${item}</li>`).join('')}</ul>
       </details>
     `}
-    <button class="add-btn digital-add" onclick="addToBag('${p.id}')">AGREGAR A LA BOLSA ♡</button>
+    <button class="add-btn digital-add" data-id="${p.id}" onclick="addToBag(this.dataset.id)"${isPhysical&&p.stock<=0?' disabled':''}>${isPhysical&&p.stock<=0?'AGOTADO':'AGREGAR A LA BOLSA ♡'}</button>
   </article>`;
 }
 function renderGrid(target,list){
   const el=document.querySelector(target);
   if(!el) return;
-  el.innerHTML=list.length ? list.map(card).join('') : '<p class="empty-results">No encontramos productos con estos filtros ♡</p>';
+  el.innerHTML=list.length ? groupVariants(list).map(g=>card(g.main,g.all)).join('') : '<p class="empty-results">No encontramos productos con estos filtros ♡</p>';
 }
 
 function renderCatalog(){
@@ -138,7 +166,7 @@ function renderCatalog(){
   const picks=document.querySelector('#musaPicks');
   if(picks){
     const pickList=[...products.filter(p=>!p.digital&&p.musaPick).slice(0,2),...products.filter(p=>p.digital&&p.musaPick).slice(0,1)];
-    picks.innerHTML=pickList.map(card).join('');
+    picks.innerHTML=pickList.map(p=>card(p)).join('');
   }
   const count=document.querySelector('#catalogCount');
   if(count) count.textContent=`${visible.length} producto${visible.length===1?'':'s'}`;
@@ -243,7 +271,7 @@ function renderBag(){
     total+=p.price*qty;
     return `<div class="bag-item">
       <div class="bag-thumb"><img src="${p.image}" alt=""></div>
-      <div><h4>${p.name}</h4><small>${qty} × ${money(p.price)}</small></div>
+      <div><h4>${displayName(p)}</h4><small>${qty} × ${money(p.price)}</small></div>
       <button class="remove" onclick="removeFromBag('${p.id}')">×</button>
     </div>`;
   }).join('');
@@ -270,7 +298,8 @@ function addToBag(id){
   const p=products.find(p=>p.id===id);
   if(!p) return;
   const found=bag.find(x=>x.id===id);
-  if(found){ found.qty++; } else { bag.push({id,qty:1}); }
+  if(!p.digital && p.stock<=0) return;
+  if(found){ found.qty=Math.min(found.qty+1,p.digital?10:p.stock); } else { bag.push({id,qty:1}); }
   renderBag();
   openBag();
 }
@@ -363,7 +392,7 @@ document.querySelector('#transferBtn').onclick=()=>{
   const total=subtotal-discount;
   const selected=bag.map(x=>{
     const p=products.find(p=>p.id===x.id);
-    return p?`${x.qty} × ${p.name} — ${money(p.price*x.qty)}`:null;
+    return p?`${x.qty} × ${displayName(p)} — ${money(p.price*x.qty)}`:null;
   }).filter(Boolean).join('\n');
   const text=encodeURIComponent(
     'Hola MUSA 💗 Quiero comprar por transferencia:\n\n'+
@@ -401,7 +430,7 @@ document.querySelector('#checkoutBtn').onclick=async()=>{
     console.warn('Checkout no disponible todavía:',error);
     const selected=bag.map(x=>{
       const p=products.find(p=>p.id===x.id);
-      return p?`${x.qty} × ${p.name}`:null;
+      return p?`${x.qty} × ${displayName(p)}`:null;
     }).filter(Boolean).join('%0A');
     const hasPhysical=bag.some(x=>{
       const p=products.find(p=>p.id===x.id);
