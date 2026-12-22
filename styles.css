@@ -2145,3 +2145,42 @@ footer{background:#fff;padding:65px 7vw 20px}.footer-main{display:grid;grid-temp
   .xmas-lights,.xmas-snow:before,.xmas-snow:after,.xc-deco{animation:none}
   .xc-track{scroll-behavior:auto}
 }
+
+/* ===== Popup MUSA Club glam ===== */
+.club-popup-image.glam-visual{background:radial-gradient(circle at 30% 20%,rgba(255,216,77,.35),transparent 40%),radial-gradient(circle at 80% 85%,rgba(255,92,168,.55),transparent 45%),linear-gradient(150deg,#2a1730 0%,#5b1440 55%,#c9184a 100%);display:block}
+.club-popup-image.glam-visual:after{display:none}
+.glam-pic{position:absolute;margin:0;background:#fff;padding:8px 8px 26px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.glam-pic img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}
+.gp1{width:56%;aspect-ratio:4/5;left:8%;top:9%;transform:rotate(-7deg);z-index:2}
+.gp2{width:44%;aspect-ratio:1/1;right:7%;top:20%;transform:rotate(6deg);z-index:3}
+.gp3{width:42%;aspect-ratio:1/1;left:22%;bottom:9%;transform:rotate(3deg);z-index:4}
+.glam-sticker{position:absolute;z-index:6;right:9%;bottom:14%;width:112px;height:112px;border-radius:50%;background:#ffd84d;color:#2a1730;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 0 0 6px rgba(255,216,77,.3),0 16px 30px rgba(0,0,0,.3);animation:glamPulse 2.6s ease-in-out infinite}
+.glam-sticker b{font-size:38px;line-height:.9;letter-spacing:-.04em}
+.glam-sticker small{font-size:13px;font-weight:800;letter-spacing:.2em}
+@keyframes glamPulse{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(-8deg) scale(1.06)}}
+.glam-tag{position:absolute;z-index:6;left:22px;top:20px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);border-radius:999px;padding:7px 13px;font-size:9px;font-weight:800;letter-spacing:.16em}
+.glam-spark{position:absolute;z-index:5;color:#ffd84d;text-shadow:0 0 14px rgba(255,216,77,.8);animation:xcFloat 4s ease-in-out infinite}
+.gs1{top:12%;right:12%;font-size:26px}.gs2{bottom:30%;left:6%;font-size:22px;color:#ffb3d9;animation-delay:1s}.gs3{bottom:6%;right:38%;font-size:18px;animation-delay:2s}
+.club-popup-copy h2{font-size:clamp(36px,4vw,54px)}
+.club-popup-copy h2 em{color:#c9184a}
+.glam-perks{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:7px;font-size:13px;color:#4d4350}
+.glam-perks li{font-weight:500}
+.club-popup-copy .btn-pink{background:linear-gradient(90deg,#c9184a,#ff5ca8);box-shadow:0 10px 24px rgba(201,24,74,.3)}
+@media(max-width:700px){
+  .club-popup-card{grid-template-columns:1fr;max-height:94vh;overflow-y:auto}
+  .club-popup-image.glam-visual{min-height:230px}
+  .gp1{width:36%;left:7%;top:12%}.gp2{width:30%;right:30%;top:16%}.gp3{width:28%;left:auto;right:6%;bottom:10%}
+  .glam-sticker{width:84px;height:84px;right:auto;left:42%;bottom:8%}.glam-sticker b{font-size:28px}.glam-sticker small{font-size:10px}
+  .club-popup-copy{padding:28px 22px 26px}
+  .club-popup-copy h2{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){.glam-sticker,.glam-spark{animation:none}}
+.club-popup-image.glam-visual:before{display:none!important}
+.glam-tag{z-index:8}
+@media(max-width:700px){.gp1{top:22%}.glam-tag{top:16px;left:16px}}
+.club-popup-image.glam-visual>span{bottom:auto;left:auto}
+.club-popup-image.glam-visual>.glam-tag{left:22px;top:20px}
+.club-popup-image.glam-visual>.gs1{top:12%;right:12%}
+.club-popup-image.glam-visual>.gs2{top:auto;bottom:30%;left:6%}
+.club-popup-image.glam-visual>.gs3{top:auto;bottom:6%;right:38%}
+@media(max-width:700px){.club-popup-image.glam-visual>.glam-tag{top:16px;left:16px}}
