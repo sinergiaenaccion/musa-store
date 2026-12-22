@@ -440,7 +440,7 @@
   },
   {
     "id": "MUSA-B01",
-    "name": "Set de brochas mini - Verde",
+    "name": "Set de brochas mini",
     "price": 9900,
     "stock": 1,
     "category": "Beauty",
@@ -462,11 +462,14 @@
       "brochas",
       "maquillaje",
       "regalo"
-    ]
+    ],
+    "group": "MUSA-B01",
+    "variantLabel": "Verde",
+    "variantType": "Color"
   },
   {
     "id": "MUSA-B02",
-    "name": "Set de brochas mini - Celeste",
+    "name": "Set de brochas mini",
     "price": 9900,
     "stock": 1,
     "category": "Beauty",
@@ -483,16 +486,19 @@
     "musaPick": false,
     "newDrop": true,
     "digital": false,
-    "active": false,
+    "active": true,
     "tags": [
       "brochas",
       "maquillaje",
       "regalo"
-    ]
+    ],
+    "group": "MUSA-B01",
+    "variantLabel": "Celeste",
+    "variantType": "Color"
   },
   {
     "id": "MUSA-B03",
-    "name": "Set de brochas mini - Rosa",
+    "name": "Set de brochas mini",
     "price": 9900,
     "stock": 1,
     "category": "Beauty",
@@ -509,16 +515,19 @@
     "musaPick": false,
     "newDrop": true,
     "digital": false,
-    "active": false,
+    "active": true,
     "tags": [
       "brochas",
       "maquillaje",
       "regalo"
-    ]
+    ],
+    "group": "MUSA-B01",
+    "variantLabel": "Rosa",
+    "variantType": "Color"
   },
   {
     "id": "MUSA-B04",
-    "name": "Set de brochas mini - Salmón",
+    "name": "Set de brochas mini",
     "price": 9900,
     "stock": 1,
     "category": "Beauty",
@@ -535,11 +544,1452 @@
     "musaPick": false,
     "newDrop": true,
     "digital": false,
-    "active": false,
+    "active": true,
     "tags": [
       "brochas",
       "maquillaje",
       "regalo"
-    ]
+    ],
+    "group": "MUSA-B01",
+    "variantLabel": "Salmón",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-J01",
+    "name": "Set de 6 collares dorados Boho",
+    "price": 22900,
+    "stock": 1,
+    "category": "Joyas",
+    "badge": "MUSA JOYAS",
+    "sub": "6 collares dorados para usar en capas",
+    "description": "Seis collares dorados para combinar como quieras: en capas, de a dos o uno solo. Trae dijes de corazón, sol, moneda con cierre de argolla y candado. Un regalo listo para Navidad o Reyes.",
+    "includes": [
+      "6 collares dorados de distintos largos",
+      "Largos: 43, 44, 45, 45, 47 y 56 cm, la mayoría con extensión de 5 a 7 cm",
+      "Dijes: corazón calado, sol con corazón, moneda, corazón y candado",
+      "Material: aleación con baño dorado"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/set-collares-boho/01.webp",
+    "gallery": [
+      "assets/products/set-collares-boho/01.webp",
+      "assets/products/set-collares-boho/02.webp",
+      "assets/products/set-collares-boho/03.webp",
+      "assets/products/set-collares-boho/04.webp",
+      "assets/products/set-collares-boho/05.webp"
+    ],
+    "bg": "#fbe7c6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "collares",
+      "dorado",
+      "regalo",
+      "capas"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "note": "Es bijouterie, no oro. Para que dure más, evitá el agua, el perfume y las cremas, y guardalo en una bolsita cerrada."
+  },
+  {
+    "id": "MUSA-J02",
+    "name": "Set de 5 collares dorados con cruz",
+    "price": 18900,
+    "stock": 1,
+    "category": "Joyas",
+    "badge": "MUSA JOYAS",
+    "sub": "5 collares en capas con cruz y cristales",
+    "description": "Cinco collares dorados para usar en capas, con cristales de colores y una cruz con strass que cae en forma de Y. Se usan todos juntos o separados.",
+    "includes": [
+      "5 collares dorados de distintos largos",
+      "Colgante de cruz con strass",
+      "Cadenas con cristales de colores",
+      "Cierres con extensión"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/collar-cruz-dorado/01.webp",
+    "gallery": [
+      "assets/products/collar-cruz-dorado/01.webp",
+      "assets/products/collar-cruz-dorado/02.webp",
+      "assets/products/collar-cruz-dorado/03.webp",
+      "assets/products/collar-cruz-dorado/04.webp",
+      "assets/products/collar-cruz-dorado/05.webp"
+    ],
+    "bg": "#f7ead2",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "collares",
+      "dorado",
+      "cruz",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "note": "Es bijouterie. Evitá el agua, el perfume y las cremas para que mantenga el color."
+  },
+  {
+    "id": "MUSA-J03",
+    "name": "Collar plateado con dije",
+    "price": 7900,
+    "stock": 8,
+    "category": "Joyas",
+    "badge": "MUSA JOYAS",
+    "sub": "Plata envejecida · modelo surtido",
+    "description": "Collar plateado con dije, de estilo vintage. Tenemos modelos con cruz, sol, estrella de mar, flor, caracol y medalla. Si querés uno en especial, escribinos por WhatsApp y te contamos cuáles quedan.",
+    "includes": [
+      "1 collar plateado con dije",
+      "Modelo surtido, según disponibilidad",
+      "Cierre con extensión"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/collar-plateado/01.webp",
+    "gallery": [
+      "assets/products/collar-plateado/01.webp",
+      "assets/products/collar-plateado/02.webp",
+      "assets/products/collar-plateado/03.webp",
+      "assets/products/collar-plateado/04.webp"
+    ],
+    "bg": "#eceff3",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "collares",
+      "plateado",
+      "cruz",
+      "perlas"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "note": "Es bijouterie. Evitá el agua, el perfume y las cremas para que mantenga el color."
+  },
+  {
+    "id": "MUSA-A02",
+    "name": "Set de 30 pares de aros dorados",
+    "price": 19900,
+    "stock": 1,
+    "category": "Joyas",
+    "badge": "MUSA JOYAS",
+    "sub": "30 pares para cambiar todos los días",
+    "description": "Una caja de aros para no repetir en todo el mes: perlas, flores, árboles, moños, brillos y argollas. Ideal para regalar o para armar tu colección de una vez.",
+    "includes": [
+      "30 pares de aros dorados",
+      "Tamaños de 0,4 a 1,8 cm",
+      "Modelos con perla, flor, árbol, moño, strass y argolla"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/set-aros-dorados/01.webp",
+    "gallery": [
+      "assets/products/set-aros-dorados/01.webp",
+      "assets/products/set-aros-dorados/02.webp",
+      "assets/products/set-aros-dorados/03.webp",
+      "assets/products/set-aros-dorados/04.webp",
+      "assets/products/set-aros-dorados/05.webp"
+    ],
+    "bg": "#f8ecdc",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "aros",
+      "dorado",
+      "set",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "note": "Es bijouterie. Guardalos secos y en una bolsita para que no se rayen."
+  },
+  {
+    "id": "MUSA-A03",
+    "name": "Aros de acero 304 bañados en oro",
+    "price": 7900,
+    "stock": 6,
+    "category": "Joyas",
+    "badge": "MUSA JOYAS",
+    "sub": "Acero 304 con baño dorado y esmalte",
+    "description": "Aros de acero inoxidable 304 con baño dorado y detalles esmaltados. Diseños alegres para el verano, como flores, soles, moños y estrellas de mar. Si querés un modelo en especial, escribinos por WhatsApp y te contamos cuáles quedan.",
+    "includes": [
+      "1 par de aros, modelo surtido según disponibilidad",
+      "Acero inoxidable 304 con baño dorado",
+      "Detalles esmaltados"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/aros-acero-304/01.webp",
+    "gallery": [
+      "assets/products/aros-acero-304/01.webp",
+      "assets/products/aros-acero-304/02.webp"
+    ],
+    "bg": "#ffe3e3",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "aros",
+      "acero",
+      "verano",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": []
+  },
+  {
+    "id": "MUSA-P01",
+    "name": "Set de 5 pulseras doradas",
+    "price": 14900,
+    "stock": 2,
+    "category": "Joyas",
+    "badge": "MUSA JOYAS",
+    "sub": "5 pulseras doradas para usar en capas",
+    "description": "Un set de 5 pulseras doradas con distintas texturas: esclavas, cadenas, perlas y brillos. Se usan todas juntas o separadas.",
+    "includes": [
+      "5 pulseras doradas de distintos modelos, surtidas"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/set-pulseras-doradas/01.webp",
+    "gallery": [
+      "assets/products/set-pulseras-doradas/01.webp"
+    ],
+    "bg": "#f6ead6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pulseras",
+      "dorado",
+      "set",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "note": "Es bijouterie. Evitá el agua y el perfume para que mantenga el color."
+  },
+  {
+    "id": "MUSA-P02",
+    "name": "Pulsera de corazón con cristales",
+    "price": 4900,
+    "stock": 12,
+    "category": "Joyas",
+    "badge": "MUSA JOYAS",
+    "sub": "Ajustable · corazón esmaltado y cristales",
+    "description": "Pulsera de hilo con cristales y un corazón esmaltado al centro. Se ajusta tirando de los dos extremos, así que le queda bien a cualquier muñeca. Perfecta para regalar a tu amiga o hacer juego. Si querés un color en especial, escribinos por WhatsApp.",
+    "includes": [
+      "1 pulsera, color surtido según disponibilidad",
+      "Largo ajustable: 15 cm más 15 cm de ajuste",
+      "Corazón esmaltado y cristales"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/pulsera-corazon/01.webp",
+    "gallery": [
+      "assets/products/pulsera-corazon/01.webp",
+      "assets/products/pulsera-corazon/02.webp",
+      "assets/products/pulsera-corazon/03.webp",
+      "assets/products/pulsera-corazon/04.webp",
+      "assets/products/pulsera-corazon/05.webp"
+    ],
+    "bg": "#ffe4ee",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pulsera",
+      "corazón",
+      "amigas",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "note": "No la uses en el mar, la pileta ni para dormir, y sacala para hacer ejercicio."
+  },
+  {
+    "id": "MUSA-G01-ROSA",
+    "name": "Gorro de satén para dormir",
+    "price": 6900,
+    "stock": 1,
+    "category": "Confort y bienestar",
+    "badge": "MUSA CONFORT",
+    "sub": "Para dormir y cuidar el pelo",
+    "description": "Gorro de satén con banda elástica para dormir. Mantiene el peinado en su lugar durante la noche. Suave y fácil de lavar.",
+    "includes": [
+      "1 gorro de satén del color elegido",
+      "Banda elástica ancha"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/gorro-saten/01.webp",
+    "gallery": [
+      "assets/products/gorro-saten/01.webp"
+    ],
+    "bg": "#f3e3f3",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "satén",
+      "pelo",
+      "noche",
+      "skincare"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-G01",
+    "variantLabel": "Rosa",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-G01-LILA",
+    "name": "Gorro de satén para dormir",
+    "price": 6900,
+    "stock": 1,
+    "category": "Confort y bienestar",
+    "badge": "MUSA CONFORT",
+    "sub": "Para dormir y cuidar el pelo",
+    "description": "Gorro de satén con banda elástica para dormir. Mantiene el peinado en su lugar durante la noche. Suave y fácil de lavar.",
+    "includes": [
+      "1 gorro de satén del color elegido",
+      "Banda elástica ancha"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/gorro-saten/01.webp",
+    "gallery": [
+      "assets/products/gorro-saten/01.webp"
+    ],
+    "bg": "#f3e3f3",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "satén",
+      "pelo",
+      "noche",
+      "skincare"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-G01",
+    "variantLabel": "Lila",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-G01-FUCSIA",
+    "name": "Gorro de satén para dormir",
+    "price": 6900,
+    "stock": 1,
+    "category": "Confort y bienestar",
+    "badge": "MUSA CONFORT",
+    "sub": "Para dormir y cuidar el pelo",
+    "description": "Gorro de satén con banda elástica para dormir. Mantiene el peinado en su lugar durante la noche. Suave y fácil de lavar.",
+    "includes": [
+      "1 gorro de satén del color elegido",
+      "Banda elástica ancha"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/gorro-saten/01.webp",
+    "gallery": [
+      "assets/products/gorro-saten/01.webp"
+    ],
+    "bg": "#f3e3f3",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "satén",
+      "pelo",
+      "noche",
+      "skincare"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-G01",
+    "variantLabel": "Fucsia",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-G01-BORDO",
+    "name": "Gorro de satén para dormir",
+    "price": 6900,
+    "stock": 1,
+    "category": "Confort y bienestar",
+    "badge": "MUSA CONFORT",
+    "sub": "Para dormir y cuidar el pelo",
+    "description": "Gorro de satén con banda elástica para dormir. Mantiene el peinado en su lugar durante la noche. Suave y fácil de lavar.",
+    "includes": [
+      "1 gorro de satén del color elegido",
+      "Banda elástica ancha"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/gorro-saten/01.webp",
+    "gallery": [
+      "assets/products/gorro-saten/01.webp"
+    ],
+    "bg": "#f3e3f3",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "satén",
+      "pelo",
+      "noche",
+      "skincare"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-G01",
+    "variantLabel": "Bordó",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-G01-BLANCO",
+    "name": "Gorro de satén para dormir",
+    "price": 6900,
+    "stock": 1,
+    "category": "Confort y bienestar",
+    "badge": "MUSA CONFORT",
+    "sub": "Para dormir y cuidar el pelo",
+    "description": "Gorro de satén con banda elástica para dormir. Mantiene el peinado en su lugar durante la noche. Suave y fácil de lavar.",
+    "includes": [
+      "1 gorro de satén del color elegido",
+      "Banda elástica ancha"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/gorro-saten/01.webp",
+    "gallery": [
+      "assets/products/gorro-saten/01.webp"
+    ],
+    "bg": "#f3e3f3",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "satén",
+      "pelo",
+      "noche",
+      "skincare"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-G01",
+    "variantLabel": "Blanco",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-G01-NEGRO",
+    "name": "Gorro de satén para dormir",
+    "price": 6900,
+    "stock": 1,
+    "category": "Confort y bienestar",
+    "badge": "MUSA CONFORT",
+    "sub": "Para dormir y cuidar el pelo",
+    "description": "Gorro de satén con banda elástica para dormir. Mantiene el peinado en su lugar durante la noche. Suave y fácil de lavar.",
+    "includes": [
+      "1 gorro de satén del color elegido",
+      "Banda elástica ancha"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/gorro-saten/01.webp",
+    "gallery": [
+      "assets/products/gorro-saten/01.webp"
+    ],
+    "bg": "#f3e3f3",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "satén",
+      "pelo",
+      "noche",
+      "skincare"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-G01",
+    "variantLabel": "Negro",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-C01-NEGRO",
+    "name": "Antifaz de satén para dormir",
+    "price": 6900,
+    "stock": 3,
+    "category": "Confort y bienestar",
+    "badge": "MUSA CONFORT",
+    "sub": "Satén suave con elástico",
+    "description": "Antifaz de satén para dormir con tira elástica. Liviano y suave, ideal para la siesta, los viajes o para dormir con luz.",
+    "includes": [
+      "1 antifaz de satén del color elegido",
+      "Tira elástica"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/antifaz-saten/01.webp",
+    "gallery": [
+      "assets/products/antifaz-saten/01.webp",
+      "assets/products/antifaz-saten/02.webp"
+    ],
+    "bg": "#f2e8ef",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "antifaz",
+      "dormir",
+      "viaje",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-C01",
+    "variantLabel": "Negro",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-C01-ROSA",
+    "name": "Antifaz de satén para dormir",
+    "price": 6900,
+    "stock": 5,
+    "category": "Confort y bienestar",
+    "badge": "MUSA CONFORT",
+    "sub": "Satén suave con elástico",
+    "description": "Antifaz de satén para dormir con tira elástica. Liviano y suave, ideal para la siesta, los viajes o para dormir con luz.",
+    "includes": [
+      "1 antifaz de satén del color elegido",
+      "Tira elástica"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/antifaz-saten/02.webp",
+    "gallery": [
+      "assets/products/antifaz-saten/01.webp",
+      "assets/products/antifaz-saten/02.webp"
+    ],
+    "bg": "#f2e8ef",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "antifaz",
+      "dormir",
+      "viaje",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-C01",
+    "variantLabel": "Rosa",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-E01-LILA",
+    "name": "Espejo de bolsillo corazón con funda",
+    "price": 8900,
+    "stock": 1,
+    "category": "Beauty",
+    "badge": "MUSA BEAUTY",
+    "sub": "Con funda con broche",
+    "description": "Espejo de bolsillo con forma de corazón y su funda con broche para que no se raye en la cartera. Chiquito, lindo y útil.",
+    "includes": [
+      "1 espejo corazón",
+      "Funda con broche del mismo color"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/espejo-corazon/01.webp",
+    "gallery": [
+      "assets/products/espejo-corazon/01.webp",
+      "assets/products/espejo-corazon/02.webp",
+      "assets/products/espejo-corazon/03.webp",
+      "assets/products/espejo-corazon/04.webp",
+      "assets/products/espejo-corazon/05.webp"
+    ],
+    "bg": "#efe4f7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "espejo",
+      "cartera",
+      "corazón",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-E01",
+    "variantLabel": "Lila",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-E01-ROSA",
+    "name": "Espejo de bolsillo corazón con funda",
+    "price": 8900,
+    "stock": 1,
+    "category": "Beauty",
+    "badge": "MUSA BEAUTY",
+    "sub": "Con funda con broche",
+    "description": "Espejo de bolsillo con forma de corazón y su funda con broche para que no se raye en la cartera. Chiquito, lindo y útil.",
+    "includes": [
+      "1 espejo corazón",
+      "Funda con broche del mismo color"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/espejo-corazon/02.webp",
+    "gallery": [
+      "assets/products/espejo-corazon/01.webp",
+      "assets/products/espejo-corazon/02.webp",
+      "assets/products/espejo-corazon/03.webp",
+      "assets/products/espejo-corazon/04.webp",
+      "assets/products/espejo-corazon/05.webp"
+    ],
+    "bg": "#efe4f7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "espejo",
+      "cartera",
+      "corazón",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-E01",
+    "variantLabel": "Rosa",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-H01",
+    "name": "Set de 6 pinzas mini mate",
+    "price": 8900,
+    "stock": 3,
+    "category": "Beauty",
+    "badge": "MUSA BEAUTY",
+    "sub": "6 pinzas mate de 3,5 a 4,5 cm",
+    "description": "Pinzas mini de acabado mate con formas de corazón, moño, flor y cereza. Sirven para medio recogido, flequillo o para sumar un detalle al peinado.",
+    "includes": [
+      "6 pinzas mini surtidas",
+      "Tamaño aproximado: 3,5 a 4,5 cm",
+      "Colores neutros: negro, crema, gris y topo"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/pinzas-mini/01.webp",
+    "gallery": [
+      "assets/products/pinzas-mini/01.webp",
+      "assets/products/pinzas-mini/02.webp",
+      "assets/products/pinzas-mini/03.webp"
+    ],
+    "bg": "#efe6dd",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pelo",
+      "pinzas",
+      "accesorios",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": []
+  },
+  {
+    "id": "MUSA-PF01-LILA",
+    "name": "Perfumero recargable 5 ml con llavero flor",
+    "price": 6900,
+    "stock": 1,
+    "category": "Beauty",
+    "badge": "MUSA BEAUTY",
+    "sub": "5 ml · se carga desde tu perfume",
+    "description": "Perfumero recargable de 5 ml para llevar tu perfume a todos lados. Se carga directo desde la botella, sin embudo, y se cuelga de la cartera con su llavero de flor.",
+    "includes": [
+      "1 perfumero recargable de 5 ml",
+      "Llavero con flor esmaltada",
+      "Largo total: 14 cm"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/perfumero-recargable/01.webp",
+    "gallery": [
+      "assets/products/perfumero-recargable/01.webp",
+      "assets/products/perfumero-recargable/02.webp",
+      "assets/products/perfumero-recargable/03.webp",
+      "assets/products/perfumero-recargable/04.webp",
+      "assets/products/perfumero-recargable/05.webp",
+      "assets/products/perfumero-recargable/06.webp"
+    ],
+    "bg": "#f1e6fb",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "perfume",
+      "viaje",
+      "cartera",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "usage": "Sacá la tapa del pulverizador de tu perfume, apoyá el perfumero encima y presioná hacia arriba y abajo varias veces. Controlá el nivel por la ventanita y no lo llenes de más.",
+    "group": "MUSA-PF01",
+    "variantLabel": "Lila",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-PF01-ROSA",
+    "name": "Perfumero recargable 5 ml con llavero flor",
+    "price": 6900,
+    "stock": 1,
+    "category": "Beauty",
+    "badge": "MUSA BEAUTY",
+    "sub": "5 ml · se carga desde tu perfume",
+    "description": "Perfumero recargable de 5 ml para llevar tu perfume a todos lados. Se carga directo desde la botella, sin embudo, y se cuelga de la cartera con su llavero de flor.",
+    "includes": [
+      "1 perfumero recargable de 5 ml",
+      "Llavero con flor esmaltada",
+      "Largo total: 14 cm"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/perfumero-recargable/01.webp",
+    "gallery": [
+      "assets/products/perfumero-recargable/01.webp",
+      "assets/products/perfumero-recargable/02.webp",
+      "assets/products/perfumero-recargable/03.webp",
+      "assets/products/perfumero-recargable/04.webp",
+      "assets/products/perfumero-recargable/05.webp",
+      "assets/products/perfumero-recargable/06.webp"
+    ],
+    "bg": "#f1e6fb",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "perfume",
+      "viaje",
+      "cartera",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "usage": "Sacá la tapa del pulverizador de tu perfume, apoyá el perfumero encima y presioná hacia arriba y abajo varias veces. Controlá el nivel por la ventanita y no lo llenes de más.",
+    "group": "MUSA-PF01",
+    "variantLabel": "Rosa",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-PF01-BLANCO",
+    "name": "Perfumero recargable 5 ml con llavero flor",
+    "price": 6900,
+    "stock": 1,
+    "category": "Beauty",
+    "badge": "MUSA BEAUTY",
+    "sub": "5 ml · se carga desde tu perfume",
+    "description": "Perfumero recargable de 5 ml para llevar tu perfume a todos lados. Se carga directo desde la botella, sin embudo, y se cuelga de la cartera con su llavero de flor.",
+    "includes": [
+      "1 perfumero recargable de 5 ml",
+      "Llavero con flor esmaltada",
+      "Largo total: 14 cm"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/perfumero-recargable/01.webp",
+    "gallery": [
+      "assets/products/perfumero-recargable/01.webp",
+      "assets/products/perfumero-recargable/02.webp",
+      "assets/products/perfumero-recargable/03.webp",
+      "assets/products/perfumero-recargable/04.webp",
+      "assets/products/perfumero-recargable/05.webp",
+      "assets/products/perfumero-recargable/06.webp"
+    ],
+    "bg": "#f1e6fb",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "perfume",
+      "viaje",
+      "cartera",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "usage": "Sacá la tapa del pulverizador de tu perfume, apoyá el perfumero encima y presioná hacia arriba y abajo varias veces. Controlá el nivel por la ventanita y no lo llenes de más.",
+    "group": "MUSA-PF01",
+    "variantLabel": "Blanco",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-PF01-NEGRO",
+    "name": "Perfumero recargable 5 ml con llavero flor",
+    "price": 6900,
+    "stock": 1,
+    "category": "Beauty",
+    "badge": "MUSA BEAUTY",
+    "sub": "5 ml · se carga desde tu perfume",
+    "description": "Perfumero recargable de 5 ml para llevar tu perfume a todos lados. Se carga directo desde la botella, sin embudo, y se cuelga de la cartera con su llavero de flor.",
+    "includes": [
+      "1 perfumero recargable de 5 ml",
+      "Llavero con flor esmaltada",
+      "Largo total: 14 cm"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/perfumero-recargable/01.webp",
+    "gallery": [
+      "assets/products/perfumero-recargable/01.webp",
+      "assets/products/perfumero-recargable/02.webp",
+      "assets/products/perfumero-recargable/03.webp",
+      "assets/products/perfumero-recargable/04.webp",
+      "assets/products/perfumero-recargable/05.webp",
+      "assets/products/perfumero-recargable/06.webp"
+    ],
+    "bg": "#f1e6fb",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "perfume",
+      "viaje",
+      "cartera",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "usage": "Sacá la tapa del pulverizador de tu perfume, apoyá el perfumero encima y presioná hacia arriba y abajo varias veces. Controlá el nivel por la ventanita y no lo llenes de más.",
+    "group": "MUSA-PF01",
+    "variantLabel": "Negro",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-PL01-ROJO",
+    "name": "Portalabial llavero con espejo corazón",
+    "price": 8900,
+    "stock": 1,
+    "category": "Accesorios",
+    "badge": "MUSA ACCESORIOS",
+    "sub": "Llavero con espejo corazón",
+    "description": "Estuche para tu labial con espejo de corazón, que se cuelga de la cartera o de las llaves. Tu labial siempre a mano para retocarte.",
+    "includes": [
+      "1 portalabial con broche",
+      "Espejo con forma de corazón",
+      "Mosquetón y argolla",
+      "Medidas: 9 × 2,5 cm"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/portalabial-espejo/01.webp",
+    "gallery": [
+      "assets/products/portalabial-espejo/01.webp",
+      "assets/products/portalabial-espejo/02.webp",
+      "assets/products/portalabial-espejo/03.webp",
+      "assets/products/portalabial-espejo/04.webp",
+      "assets/products/portalabial-espejo/05.webp"
+    ],
+    "bg": "#ffe7e7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "labial",
+      "llavero",
+      "cartera",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-PL01",
+    "variantLabel": "Rojo",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-PL01-NEGRO",
+    "name": "Portalabial llavero con espejo corazón",
+    "price": 8900,
+    "stock": 1,
+    "category": "Accesorios",
+    "badge": "MUSA ACCESORIOS",
+    "sub": "Llavero con espejo corazón",
+    "description": "Estuche para tu labial con espejo de corazón, que se cuelga de la cartera o de las llaves. Tu labial siempre a mano para retocarte.",
+    "includes": [
+      "1 portalabial con broche",
+      "Espejo con forma de corazón",
+      "Mosquetón y argolla",
+      "Medidas: 9 × 2,5 cm"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/portalabial-espejo/01.webp",
+    "gallery": [
+      "assets/products/portalabial-espejo/01.webp",
+      "assets/products/portalabial-espejo/02.webp",
+      "assets/products/portalabial-espejo/03.webp",
+      "assets/products/portalabial-espejo/04.webp",
+      "assets/products/portalabial-espejo/05.webp"
+    ],
+    "bg": "#ffe7e7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "labial",
+      "llavero",
+      "cartera",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-PL01",
+    "variantLabel": "Negro",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-PL01-ROSA",
+    "name": "Portalabial llavero con espejo corazón",
+    "price": 8900,
+    "stock": 1,
+    "category": "Accesorios",
+    "badge": "MUSA ACCESORIOS",
+    "sub": "Llavero con espejo corazón",
+    "description": "Estuche para tu labial con espejo de corazón, que se cuelga de la cartera o de las llaves. Tu labial siempre a mano para retocarte.",
+    "includes": [
+      "1 portalabial con broche",
+      "Espejo con forma de corazón",
+      "Mosquetón y argolla",
+      "Medidas: 9 × 2,5 cm"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/portalabial-espejo/01.webp",
+    "gallery": [
+      "assets/products/portalabial-espejo/01.webp",
+      "assets/products/portalabial-espejo/02.webp",
+      "assets/products/portalabial-espejo/03.webp",
+      "assets/products/portalabial-espejo/04.webp",
+      "assets/products/portalabial-espejo/05.webp"
+    ],
+    "bg": "#ffe7e7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "labial",
+      "llavero",
+      "cartera",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-PL01",
+    "variantLabel": "Rosa",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-PL01-BLANCO",
+    "name": "Portalabial llavero con espejo corazón",
+    "price": 8900,
+    "stock": 1,
+    "category": "Accesorios",
+    "badge": "MUSA ACCESORIOS",
+    "sub": "Llavero con espejo corazón",
+    "description": "Estuche para tu labial con espejo de corazón, que se cuelga de la cartera o de las llaves. Tu labial siempre a mano para retocarte.",
+    "includes": [
+      "1 portalabial con broche",
+      "Espejo con forma de corazón",
+      "Mosquetón y argolla",
+      "Medidas: 9 × 2,5 cm"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/portalabial-espejo/01.webp",
+    "gallery": [
+      "assets/products/portalabial-espejo/01.webp",
+      "assets/products/portalabial-espejo/02.webp",
+      "assets/products/portalabial-espejo/03.webp",
+      "assets/products/portalabial-espejo/04.webp",
+      "assets/products/portalabial-espejo/05.webp"
+    ],
+    "bg": "#ffe7e7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "labial",
+      "llavero",
+      "cartera",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-PL01",
+    "variantLabel": "Blanco",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-AJ01-DORADO",
+    "name": "Par de botones ajustadores con alas",
+    "price": 5900,
+    "stock": 2,
+    "category": "Accesorios",
+    "badge": "MUSA ACCESORIOS",
+    "sub": "Achican la cintura sin coser",
+    "description": "Botones con forma de alas para achicar la cintura de jeans, pantalones o polleras sin coser. Se colocan en segundos y quedan como un detalle con brillo.",
+    "includes": [
+      "1 par de botones ajustadores con alas",
+      "Pines de colocación"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/ajustador-alas/01.webp",
+    "gallery": [
+      "assets/products/ajustador-alas/01.webp",
+      "assets/products/ajustador-alas/02.webp",
+      "assets/products/ajustador-alas/03.webp",
+      "assets/products/ajustador-alas/04.webp",
+      "assets/products/ajustador-alas/05.webp",
+      "assets/products/ajustador-alas/06.webp"
+    ],
+    "bg": "#eef0f4",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "jeans",
+      "cintura",
+      "alas",
+      "accesorios"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "usage": "Insertá el broche desde afuera de la cintura, ubicá la pieza de atrás por dentro y ajustá. Repetí del otro lado y presioná para cerrar.",
+    "group": "MUSA-AJ01",
+    "variantLabel": "Dorado",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-AJ01-PLATEADO",
+    "name": "Par de botones ajustadores con alas",
+    "price": 5900,
+    "stock": 2,
+    "category": "Accesorios",
+    "badge": "MUSA ACCESORIOS",
+    "sub": "Achican la cintura sin coser",
+    "description": "Botones con forma de alas para achicar la cintura de jeans, pantalones o polleras sin coser. Se colocan en segundos y quedan como un detalle con brillo.",
+    "includes": [
+      "1 par de botones ajustadores con alas",
+      "Pines de colocación"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/ajustador-alas/01.webp",
+    "gallery": [
+      "assets/products/ajustador-alas/01.webp",
+      "assets/products/ajustador-alas/02.webp",
+      "assets/products/ajustador-alas/03.webp",
+      "assets/products/ajustador-alas/04.webp",
+      "assets/products/ajustador-alas/05.webp",
+      "assets/products/ajustador-alas/06.webp"
+    ],
+    "bg": "#eef0f4",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "jeans",
+      "cintura",
+      "alas",
+      "accesorios"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "usage": "Insertá el broche desde afuera de la cintura, ubicá la pieza de atrás por dentro y ajustá. Repetí del otro lado y presioná para cerrar.",
+    "group": "MUSA-AJ01",
+    "variantLabel": "Plateado",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-L01-NEGRO",
+    "name": "Lentes de sol retro",
+    "price": 9900,
+    "stock": 3,
+    "category": "Accesorios",
+    "badge": "MUSA ACCESORIOS",
+    "sub": "Lentes de sol de estilo retro",
+    "description": "Lentes de sol de marco ovalado y estilo retro, en tres colores clásicos. El accesorio del verano para la pileta, la playa o la ciudad.",
+    "includes": [
+      "1 par de lentes del color elegido"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/lentes-retro/01.webp",
+    "gallery": [
+      "assets/products/lentes-retro/01.webp",
+      "assets/products/lentes-retro/02.webp",
+      "assets/products/lentes-retro/03.webp"
+    ],
+    "bg": "#f2ebe2",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "lentes",
+      "verano",
+      "retro",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-L01",
+    "variantLabel": "Negro",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-L01-CAREY",
+    "name": "Lentes de sol retro",
+    "price": 9900,
+    "stock": 3,
+    "category": "Accesorios",
+    "badge": "MUSA ACCESORIOS",
+    "sub": "Lentes de sol de estilo retro",
+    "description": "Lentes de sol de marco ovalado y estilo retro, en tres colores clásicos. El accesorio del verano para la pileta, la playa o la ciudad.",
+    "includes": [
+      "1 par de lentes del color elegido"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/lentes-retro/01.webp",
+    "gallery": [
+      "assets/products/lentes-retro/01.webp",
+      "assets/products/lentes-retro/02.webp",
+      "assets/products/lentes-retro/03.webp"
+    ],
+    "bg": "#f2ebe2",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "lentes",
+      "verano",
+      "retro",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-L01",
+    "variantLabel": "Carey",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-L01-MARRON",
+    "name": "Lentes de sol retro",
+    "price": 9900,
+    "stock": 2,
+    "category": "Accesorios",
+    "badge": "MUSA ACCESORIOS",
+    "sub": "Lentes de sol de estilo retro",
+    "description": "Lentes de sol de marco ovalado y estilo retro, en tres colores clásicos. El accesorio del verano para la pileta, la playa o la ciudad.",
+    "includes": [
+      "1 par de lentes del color elegido"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/lentes-retro/01.webp",
+    "gallery": [
+      "assets/products/lentes-retro/01.webp",
+      "assets/products/lentes-retro/02.webp",
+      "assets/products/lentes-retro/03.webp"
+    ],
+    "bg": "#f2ebe2",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "lentes",
+      "verano",
+      "retro",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-L01",
+    "variantLabel": "Marrón",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-HP01-ROSA",
+    "name": "Hamaca inflable para pileta",
+    "price": 19900,
+    "stock": 2,
+    "category": "Verano",
+    "badge": "MUSA VERANO",
+    "sub": "Rayas rosa · 125 × 70 cm",
+    "description": "Hamaca inflable para la pileta con base de red y apoyacabeza a rayas rosa. Para flotar tranqui todo el verano.",
+    "includes": [
+      "1 hamaca inflable a rayas rosa",
+      "Medidas infladas: 125 × 70 cm",
+      "Base de red"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/hamaca-inflable-rosa/01.webp",
+    "gallery": [
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/hamaca-inflable-rosa/02.webp",
+      "assets/products/hamaca-inflable-rosa/03.webp"
+    ],
+    "bg": "#dff3fb",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pileta",
+      "verano",
+      "inflable",
+      "regalo"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "note": "Llega desinflada. Al abrirla puede tener olor a plástico: dejala en un lugar ventilado de 1 a 3 días. Usala siempre con un adulto cerca."
+  },
+  {
+    "id": "MUSA-TR01-ROSA",
+    "name": "Toalla refrescante con estuche",
+    "price": 7900,
+    "stock": 1,
+    "category": "Verano",
+    "badge": "MUSA VERANO",
+    "sub": "30 × 80 cm · con estuche y mosquetón",
+    "description": "Toalla de microfibra liviana para el gimnasio, correr, la playa o los días de calor. Viene en su estuche con mosquetón para colgarla de la mochila.",
+    "includes": [
+      "1 toalla de 30 × 80 cm",
+      "Estuche con mosquetón del mismo color"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/toalla-refrescante/01.webp",
+    "gallery": [
+      "assets/products/toalla-refrescante/01.webp",
+      "assets/products/toalla-refrescante/02.webp",
+      "assets/products/toalla-refrescante/03.webp",
+      "assets/products/toalla-refrescante/04.webp"
+    ],
+    "bg": "#e2f1f7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "verano",
+      "gimnasio",
+      "toalla",
+      "deporte"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-TR01",
+    "variantLabel": "Rosa",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-TR01-VERDE",
+    "name": "Toalla refrescante con estuche",
+    "price": 7900,
+    "stock": 1,
+    "category": "Verano",
+    "badge": "MUSA VERANO",
+    "sub": "30 × 80 cm · con estuche y mosquetón",
+    "description": "Toalla de microfibra liviana para el gimnasio, correr, la playa o los días de calor. Viene en su estuche con mosquetón para colgarla de la mochila.",
+    "includes": [
+      "1 toalla de 30 × 80 cm",
+      "Estuche con mosquetón del mismo color"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/toalla-refrescante/01.webp",
+    "gallery": [
+      "assets/products/toalla-refrescante/01.webp",
+      "assets/products/toalla-refrescante/02.webp",
+      "assets/products/toalla-refrescante/03.webp",
+      "assets/products/toalla-refrescante/04.webp"
+    ],
+    "bg": "#e2f1f7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "verano",
+      "gimnasio",
+      "toalla",
+      "deporte"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-TR01",
+    "variantLabel": "Verde",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-TR01-NARANJA",
+    "name": "Toalla refrescante con estuche",
+    "price": 7900,
+    "stock": 1,
+    "category": "Verano",
+    "badge": "MUSA VERANO",
+    "sub": "30 × 80 cm · con estuche y mosquetón",
+    "description": "Toalla de microfibra liviana para el gimnasio, correr, la playa o los días de calor. Viene en su estuche con mosquetón para colgarla de la mochila.",
+    "includes": [
+      "1 toalla de 30 × 80 cm",
+      "Estuche con mosquetón del mismo color"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/toalla-refrescante/01.webp",
+    "gallery": [
+      "assets/products/toalla-refrescante/01.webp",
+      "assets/products/toalla-refrescante/02.webp",
+      "assets/products/toalla-refrescante/03.webp",
+      "assets/products/toalla-refrescante/04.webp"
+    ],
+    "bg": "#e2f1f7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "verano",
+      "gimnasio",
+      "toalla",
+      "deporte"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-TR01",
+    "variantLabel": "Naranja",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-TR01-LILA",
+    "name": "Toalla refrescante con estuche",
+    "price": 7900,
+    "stock": 1,
+    "category": "Verano",
+    "badge": "MUSA VERANO",
+    "sub": "30 × 80 cm · con estuche y mosquetón",
+    "description": "Toalla de microfibra liviana para el gimnasio, correr, la playa o los días de calor. Viene en su estuche con mosquetón para colgarla de la mochila.",
+    "includes": [
+      "1 toalla de 30 × 80 cm",
+      "Estuche con mosquetón del mismo color"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/toalla-refrescante/01.webp",
+    "gallery": [
+      "assets/products/toalla-refrescante/01.webp",
+      "assets/products/toalla-refrescante/02.webp",
+      "assets/products/toalla-refrescante/03.webp",
+      "assets/products/toalla-refrescante/04.webp"
+    ],
+    "bg": "#e2f1f7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "verano",
+      "gimnasio",
+      "toalla",
+      "deporte"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-TR01",
+    "variantLabel": "Lila",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-TR01-GRIS",
+    "name": "Toalla refrescante con estuche",
+    "price": 7900,
+    "stock": 1,
+    "category": "Verano",
+    "badge": "MUSA VERANO",
+    "sub": "30 × 80 cm · con estuche y mosquetón",
+    "description": "Toalla de microfibra liviana para el gimnasio, correr, la playa o los días de calor. Viene en su estuche con mosquetón para colgarla de la mochila.",
+    "includes": [
+      "1 toalla de 30 × 80 cm",
+      "Estuche con mosquetón del mismo color"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/toalla-refrescante/01.webp",
+    "gallery": [
+      "assets/products/toalla-refrescante/01.webp",
+      "assets/products/toalla-refrescante/02.webp",
+      "assets/products/toalla-refrescante/03.webp",
+      "assets/products/toalla-refrescante/04.webp"
+    ],
+    "bg": "#e2f1f7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "verano",
+      "gimnasio",
+      "toalla",
+      "deporte"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-TR01",
+    "variantLabel": "Gris",
+    "variantType": "Color"
+  },
+  {
+    "id": "MUSA-TR01-NEGRO",
+    "name": "Toalla refrescante con estuche",
+    "price": 7900,
+    "stock": 1,
+    "category": "Verano",
+    "badge": "MUSA VERANO",
+    "sub": "30 × 80 cm · con estuche y mosquetón",
+    "description": "Toalla de microfibra liviana para el gimnasio, correr, la playa o los días de calor. Viene en su estuche con mosquetón para colgarla de la mochila.",
+    "includes": [
+      "1 toalla de 30 × 80 cm",
+      "Estuche con mosquetón del mismo color"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/toalla-refrescante/01.webp",
+    "gallery": [
+      "assets/products/toalla-refrescante/01.webp",
+      "assets/products/toalla-refrescante/02.webp",
+      "assets/products/toalla-refrescante/03.webp",
+      "assets/products/toalla-refrescante/04.webp"
+    ],
+    "bg": "#e2f1f7",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "verano",
+      "gimnasio",
+      "toalla",
+      "deporte"
+    ],
+    "favorites": false,
+    "sizes": [],
+    "group": "MUSA-TR01",
+    "variantLabel": "Negro",
+    "variantType": "Color"
   }
 ]
