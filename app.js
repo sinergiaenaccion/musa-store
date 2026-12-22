@@ -532,6 +532,7 @@ clubPopup?.addEventListener('click',e=>{if(e.target===clubPopup) closeClubPopup(
   let shown=false;
   const show=()=>{ if(shown) return; shown=true; try{localStorage.setItem('musaClubPromptAt',String(Date.now()))}catch(e){} openClubPopup(); };
   document.addEventListener('mouseout',e=>{ if(!e.relatedTarget && e.clientY<8) show(); });
+  if(window.matchMedia && window.matchMedia('(max-width:900px)').matches) setTimeout(show,12000);
   const club=document.querySelector('#club');
   if(club && 'IntersectionObserver' in window){
     const io=new IntersectionObserver(entries=>{ if(entries.some(en=>en.isIntersecting)){ io.disconnect(); setTimeout(show,1500); } },{threshold:.6});
