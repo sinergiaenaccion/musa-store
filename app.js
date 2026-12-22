@@ -164,11 +164,6 @@ function renderCatalog(){
   if(physicalEl && physical.length && physical.length<6 && catalogState.category!=='Digital'){
     physicalEl.insertAdjacentHTML('beforeend','<article class="product-card coming-soon-card"><div class="coming-soon-inner"><span aria-hidden="true">✦</span><h3>Más productos muy pronto ♡</h3><p>Estamos sumando piezas seleccionadas por MUSA. Escribinos y te avisamos primero.</p><a class="btn btn-pink" href="https://wa.me/5493513394174?text=Hola%20MUSA%20quiero%20saber%20cuando%20llegan%20nuevos%20productos" target="_blank" rel="noopener">AVISAME POR WHATSAPP ♡</a></div></article>');
   }
-  const picks=document.querySelector('#musaPicks');
-  if(picks){
-    const pickList=[...products.filter(p=>!p.digital&&p.musaPick).slice(0,2),...products.filter(p=>p.digital&&p.musaPick).slice(0,1)];
-    picks.innerHTML=pickList.map(p=>card(p)).join('');
-  }
   const count=document.querySelector('#catalogCount');
   if(count) count.textContent=`${visible.length} producto${visible.length===1?'':'s'}`;
   const categories=document.querySelector('#categoryFilters');
@@ -537,6 +532,7 @@ clubPopup?.addEventListener('click',e=>{if(e.target===clubPopup) closeClubPopup(
   let shown=false;
   const show=()=>{ if(shown) return; shown=true; try{localStorage.setItem('musaClubPromptAt',String(Date.now()))}catch(e){} openClubPopup(); };
   document.addEventListener('mouseout',e=>{ if(!e.relatedTarget && e.clientY<8) show(); });
+  if(window.matchMedia && window.matchMedia('(max-width:900px)').matches) setTimeout(show,12000);
   const club=document.querySelector('#club');
   if(club && 'IntersectionObserver' in window){
     const io=new IntersectionObserver(entries=>{ if(entries.some(en=>en.isIntersecting)){ io.disconnect(); setTimeout(show,1500); } },{threshold:.6});
