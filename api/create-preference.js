@@ -111,7 +111,7 @@ module.exports = async (req, res) => {
       });
     }
 
-    const siteUrl = (process.env.MUSA_SITE_URL || "https://musa-store-nine.vercel.app").replace(/\/$/, "");
+    const siteUrl = (process.env.MUSA_SITE_URL || "https://www.hellomusa.store").replace(/\/$/, "");
     const orderId = `MUSA-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
     const productIds = items.map(item => item.productId);
 
@@ -133,7 +133,7 @@ module.exports = async (req, res) => {
       },
       auto_return: "approved",
       ...(validEmail(buyerEmail) ? { payer: { email: buyerEmail } } : {}),
-      notification_url: `${(process.env.MUSA_API_BASE_URL || "https://musa-store-nine.vercel.app").replace(/\/$/, "")}/api/webhook`
+      notification_url: `${(process.env.MUSA_API_BASE_URL || "https://www.hellomusa.store").replace(/\/$/, "")}/api/webhook`
     };
 
     const mp = await fetch("https://api.mercadopago.com/checkout/preferences", {
