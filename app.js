@@ -1,6 +1,6 @@
 let products = [];
 let bag = JSON.parse(localStorage.getItem('musaBag') || '[]');
-const FREE_SHIPPING_MIN = 80000; // envío gratis en compras de más de $80.000
+const FREE_SHIPPING_MIN = 50000; // envío gratis en compras de más de $50.000
 let appliedCoupon = localStorage.getItem('musaCoupon') || '';
 let appliedCouponDiscount = Number(localStorage.getItem('musaCouponDiscount') || 0);
 let buyerEmail = localStorage.getItem('musaBuyerEmail') || '';
@@ -283,7 +283,7 @@ function renderBag(){
     return p && !p.digital;
   });
   const shippingSummaryText=document.querySelector('#shippingSummaryText');
-  if(shippingSummaryText) shippingSummaryText.textContent=!hasPhysical ? 'DESCARGA DIGITAL' : ((total-discount)>FREE_SHIPPING_MIN ? 'ENVÍO GRATIS · ANDREANI' : 'LINK DE ANDREANI · GRATIS DESDE $80.000');
+  if(shippingSummaryText) shippingSummaryText.textContent=!hasPhysical ? 'DESCARGA DIGITAL' : ((total-discount)>FREE_SHIPPING_MIN ? 'ENVÍO GRATIS · ANDREANI' : 'LINK DE ANDREANI · GRATIS DESDE $50.000');
   localStorage.setItem('musaBag',JSON.stringify(bag));
   localStorage.setItem('musaCoupon',appliedCoupon);
   const couponInput=document.querySelector('#couponInput');
@@ -399,7 +399,7 @@ document.querySelector('#transferBtn').onclick=()=>{
     '\n\nAlias Mercado Pago: armar.caer.cauces.mp'+
     '\n\nYa realicé la transferencia. Les envío el comprobante por acá para confirmar la compra. '+
     (total>FREE_SHIPPING_MIN && bag.some(x=>{const p=products.find(p=>p.id===x.id);return p && !p.digital;})
-      ? 'Mi compra supera $80.000, así que el envío es gratis. ♡'
+      ? 'Mi compra supera $50.000, así que el envío es gratis. ♡'
       : 'Si hay productos físicos, coordinamos por este medio el link de Andreani para abonar el envío. ♡')
   );
   window.open('https://wa.me/5493513394174?text='+text,'_blank','noopener');
