@@ -334,7 +334,6 @@ function renderBag(){
 function addToBag(id){
   const p=products.find(p=>p.id===id);
   if(!p) return;
-  const found=bag.find(x=>x.id===id);
   if(!p.digital && p.stock<=0) return;
   const next=bag.map(x=>({...x}));
   const f=next.find(x=>x.id===id);

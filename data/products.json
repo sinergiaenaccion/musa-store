@@ -2132,5 +2132,257 @@
     "group": "MUSA-PK02",
     "variantLabel": "Lila",
     "variantType": "Tono"
+  },
+  {
+    "id": "MUSA-PK03-ROSA",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color rosa. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-ROSA"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Rosa",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-VERDE",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color verde. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-VERDE"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Verde",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-NARANJA",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color naranja. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-NARANJA"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Naranja",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-LILA",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color lila. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-LILA"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Lila",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-GRIS",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color gris. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-GRIS"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Gris",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-NEGRO",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color negro. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-NEGRO"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Negro",
+    "variantType": "Color de toalla"
   }
 ]
