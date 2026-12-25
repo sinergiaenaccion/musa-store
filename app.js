@@ -97,6 +97,20 @@ function selectVariant(btn){
   const link=cardEl.querySelector('.product-name a'); if(link&&!v.digital) link.href=`producto/ficha.html?id=${v.id}`;
 }
 
+// Promo 3x2: en los productos marcados con promo "3x2" (se pueden mezclar),
+// cada 3 unidades la más barata va de regalo. No se suma con otros descuentos:
+// el 10% (cupón o transferencia) se aplica solo al resto de la bolsa.
+function promo3x2(lines){
+  const units=[];
+  lines.forEach(({p,qty})=>{ if(p && p.promo==='3x2') for(let i=0;i<qty;i++) units.push(p.price); });
+  units.sort((a,b)=>b-a);
+  const trios=Math.floor(units.length/3);
+  let discount=0, trioValue=0;
+  for(let t=0;t<trios;t++){ const g=units.slice(t*3,t*3+3); trioValue+=g[0]+g[1]+g[2]; discount+=g[2]; }
+  return {discount, trioValue, units:units.length, missing:units.length%3===2?1:0};
+}
+function bagLines(){ return bag.map(x=>({p:products.find(p=>p.id===x.id),qty:x.qty})).filter(l=>l.p); }
+
 function slugify(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 
 function swapCover(btn,src){
@@ -116,7 +130,7 @@ function card(p,variants){
     : "";
   return `<article class="product-card ${isPhysical?"physical-product-card":"digital-product-card"}">
     <div class="product-image" style="background:${p.bg||'#f3edf0'}">
-      <span class="product-badge">${p.badge||p.category}</span>
+      <span class="product-badge">${p.badge||p.category}</span>${p.promo==='3x2'?'<span class="promo-3x2 promo-3x2-card">LLEVÁ 3, PAGÁ 2</span>':''}
       <button class="product-like ${p.favorite?'is-favorite':''}" aria-label="${p.favorite?'Quitar de favoritos':'Agregar a favoritos'}" onclick="toggleFavorite('${p.id}')">${p.favorite?'♥':'♡'}</button>
       ${image}
     </div>
@@ -274,9 +288,15 @@ function renderBag(){
   document.querySelector('#bagSubtotal').textContent=money(total);
   const emailInput=document.querySelector('#buyerEmail');
   if(emailInput) emailInput.value=buyerEmail;
-  const discount = appliedCoupon ? Math.round(total * (appliedCouponDiscount || 0.20)) : 0;
+  const promo=promo3x2(bagLines());
+  const promoRow=document.querySelector('#promoRow');
+  if(promoRow){ promoRow.hidden=!promo.discount; document.querySelector('#bagPromo').textContent=money(-promo.discount); }
+  const promoHint=document.querySelector('#promoHint');
+  if(promoHint) promoHint.hidden=!promo.missing;
+  const couponDiscount = appliedCoupon ? Math.round((total-promo.trioValue) * (appliedCouponDiscount || 0.20)) : 0;
+  const discount = promo.discount + couponDiscount;
   document.querySelector('#discountRow').hidden=!appliedCoupon;
-  document.querySelector('#bagDiscount').textContent=money(-discount);
+  document.querySelector('#bagDiscount').textContent=money(-couponDiscount);
   document.querySelector('#bagTotal').textContent=money(total-discount);
   const hasPhysical=bag.some(x=>{
     const p=products.find(p=>p.id===x.id);
@@ -384,8 +404,9 @@ document.querySelector('#transferBtn').onclick=()=>{
     const p=products.find(p=>p.id===x.id);
     return sum+(p?p.price*x.qty:0);
   },0);
-  const discount=Math.round(subtotal*0.10);
-  const total=subtotal-discount;
+  const promo=promo3x2(bagLines());
+  const discount=Math.round((subtotal-promo.trioValue)*0.10);
+  const total=subtotal-promo.discount-discount;
   const selected=bag.map(x=>{
     const p=products.find(p=>p.id===x.id);
     return p?`${x.qty} × ${displayName(p)} — ${money(p.price*x.qty)}`:null;
@@ -394,7 +415,8 @@ document.querySelector('#transferBtn').onclick=()=>{
     'Hola MUSA 💗 Quiero comprar por transferencia:\n\n'+
     selected+
     '\n\nSubtotal: '+money(subtotal)+
-    '\n10% OFF transferencia: -'+money(discount)+
+    (promo.discount?'\nPromo 3x2: -'+money(promo.discount):'')+
+    '\n10% OFF transferencia'+(promo.discount?' (en el resto de la bolsa)':'')+': -'+money(discount)+
     '\nTOTAL A TRANSFERIR: '+money(total)+
     '\n\nAlias Mercado Pago: armar.caer.cauces.mp'+
     '\n\nYa realicé la transferencia. Les envío el comprobante por acá para confirmar la compra. '+

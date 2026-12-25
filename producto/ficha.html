@@ -68,7 +68,7 @@
               <span class="product-badge-inline">${esc(p.badge || p.category)}</span>
               <h1>${esc(p.name)}</h1>
               <p class="product-page-sub">${esc(p.sub || '')}</p>
-              <p class="product-page-price">${money(p.price)}</p>
+              <p class="product-page-price">${money(p.price)}</p>${p.promo==='3x2'?'<p class="promo-3x2 promo-3x2-page">LLEVÁ 3, PAGÁ 2 ✦ mezclá gorros, antifaces y perfumeros</p>':''}
               ${variants.length > 1 ? `<p class="product-page-sub">${esc(p.variantType || 'Variante')}: <strong>${esc(p.variantLabel || '')}</strong></p><div class="variant-chips">${variants.map(v =>
                 `<a class="variant-chip${v.id === p.id ? ' is-active' : ''}${Number(v.stock) <= 0 ? ' is-out' : ''}" href="ficha.html?id=${encodeURIComponent(v.id)}" aria-current="${v.id === p.id ? 'true' : 'false'}">${esc(v.variantLabel)}</a>`
               ).join('')}</div>` : ''}
