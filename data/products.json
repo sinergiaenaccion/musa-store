@@ -844,7 +844,8 @@
     "sizes": [],
     "group": "MUSA-G01",
     "variantLabel": "Rosa",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-G01-LILA",
@@ -879,7 +880,8 @@
     "sizes": [],
     "group": "MUSA-G01",
     "variantLabel": "Lila",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-G01-FUCSIA",
@@ -914,7 +916,8 @@
     "sizes": [],
     "group": "MUSA-G01",
     "variantLabel": "Fucsia",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-G01-BORDO",
@@ -949,7 +952,8 @@
     "sizes": [],
     "group": "MUSA-G01",
     "variantLabel": "Bordó",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-G01-BLANCO",
@@ -984,7 +988,8 @@
     "sizes": [],
     "group": "MUSA-G01",
     "variantLabel": "Blanco",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-G01-NEGRO",
@@ -1019,7 +1024,8 @@
     "sizes": [],
     "group": "MUSA-G01",
     "variantLabel": "Negro",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-C01-NEGRO",
@@ -1055,7 +1061,8 @@
     "sizes": [],
     "group": "MUSA-C01",
     "variantLabel": "Negro",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-C01-ROSA",
@@ -1091,7 +1098,8 @@
     "sizes": [],
     "group": "MUSA-C01",
     "variantLabel": "Rosa",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-E01-LILA",
@@ -1246,7 +1254,8 @@
     "usage": "Sacá la tapa del pulverizador de tu perfume, apoyá el perfumero encima y presioná hacia arriba y abajo varias veces. Controlá el nivel por la ventanita y no lo llenes de más.",
     "group": "MUSA-PF01",
     "variantLabel": "Lila",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-PF01-ROSA",
@@ -1288,7 +1297,8 @@
     "usage": "Sacá la tapa del pulverizador de tu perfume, apoyá el perfumero encima y presioná hacia arriba y abajo varias veces. Controlá el nivel por la ventanita y no lo llenes de más.",
     "group": "MUSA-PF01",
     "variantLabel": "Rosa",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-PF01-BLANCO",
@@ -1330,7 +1340,8 @@
     "usage": "Sacá la tapa del pulverizador de tu perfume, apoyá el perfumero encima y presioná hacia arriba y abajo varias veces. Controlá el nivel por la ventanita y no lo llenes de más.",
     "group": "MUSA-PF01",
     "variantLabel": "Blanco",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-PF01-NEGRO",
@@ -1372,7 +1383,8 @@
     "usage": "Sacá la tapa del pulverizador de tu perfume, apoyá el perfumero encima y presioná hacia arriba y abajo varias veces. Controlá el nivel por la ventanita y no lo llenes de más.",
     "group": "MUSA-PF01",
     "variantLabel": "Negro",
-    "variantType": "Color"
+    "variantType": "Color",
+    "promo": "3x2"
   },
   {
     "id": "MUSA-PL01-ROJO",

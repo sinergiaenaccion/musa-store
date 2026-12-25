@@ -9,6 +9,7 @@ function getProduct(id) {
   return {
     name: p.variantLabel ? `${p.name} · ${p.variantLabel}` : p.name,
     price: Number(p.price),
+    promo: p.promo || "",
     physical: !p.digital,
     stock: p.digital ? 10 : Math.max(0, Number(p.stock) || 0)
   };
@@ -85,7 +86,19 @@ module.exports = async (req, res) => {
     }
 
     const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-    const discount = coupon ? Math.round(subtotal * coupon.discount) : 0;
+    // Promo 3x2: cada 3 unidades marcadas con promo "3x2", la más barata va de regalo.
+    // No se suma con cupones: el cupón se aplica solo al resto de la bolsa.
+    const promoUnits = [];
+    items.forEach(item => { if (item.product.promo === "3x2") for (let i = 0; i < item.quantity; i++) promoUnits.push(item.product.price); });
+    promoUnits.sort((a, b) => b - a);
+    let promoDiscount = 0, trioValue = 0;
+    for (let t = 0; t < Math.floor(promoUnits.length / 3); t++) {
+      const g = promoUnits.slice(t * 3, t * 3 + 3);
+      trioValue += g[0] + g[1] + g[2];
+      promoDiscount += g[2];
+    }
+    const couponDiscount = coupon ? Math.round((subtotal - trioValue) * coupon.discount) : 0;
+    const discount = promoDiscount + couponDiscount;
     const total = subtotal - discount;
 
     const mpItems = items.map(item => {
@@ -100,14 +113,25 @@ module.exports = async (req, res) => {
       };
     });
 
-    if (discount > 0) {
+    if (promoDiscount > 0) {
+      mpItems.push({
+        id: "PROMO-3X2",
+        title: "Promo MUSA · Llevá 3, pagá 2",
+        description: "Descuento promo 3x2",
+        quantity: 1,
+        currency_id: "ARS",
+        unit_price: -promoDiscount
+      });
+    }
+
+    if (couponDiscount > 0) {
       mpItems.push({
         id: `DISCOUNT-${couponCode}`,
         title: `Descuento MUSA · ${couponCode}`,
         description: "Descuento promocional MUSA",
         quantity: 1,
         currency_id: "ARS",
-        unit_price: -discount
+        unit_price: -couponDiscount
       });
     }
 
@@ -122,6 +146,7 @@ module.exports = async (req, res) => {
         product_ids: productIds.join(","),
         coupon: couponCode || "",
         discount_ars: String(discount),
+        promo_3x2_ars: String(promoDiscount),
         buyer_email: buyerEmail,
         has_physical: hasPhysical ? "true" : "false",
         shipping_method: hasPhysical ? "andreani_link" : "digital"
