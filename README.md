@@ -10,7 +10,7 @@ MUSA is a custom-built ecommerce storefront for Córdoba, Argentina.
 - Curaduría: **MUSA PICKS** y **MUSA INSPIRACIÓN**.
 - WhatsApp: +54 9 351 339-4174.
 - Envíos a todo el país en preparación con operadores como Correo Argentino, Andreani y PUDO.
-- Envío gratis en compras de más de **$80.000** (aviso en la bolsa y en el pedido por transferencia).
+- Envío gratis en compras de más de **$50.000** (aviso en la bolsa y en el pedido por transferencia).
 - Mercado Pago preparado para integración segura en backend.
 
 ## Catálogo
