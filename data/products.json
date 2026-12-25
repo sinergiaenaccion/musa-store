@@ -2003,5 +2003,134 @@
     "group": "MUSA-TR01",
     "variantLabel": "Negro",
     "variantType": "Color"
+  },
+  {
+    "digital": false,
+    "active": true,
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "favorites": 0,
+    "sizes": [],
+    "stock": 0,
+    "id": "MUSA-PK01",
+    "name": "Pack Brillo diario",
+    "price": 18500,
+    "category": "Joyas",
+    "badge": "PACK MUSA ✦",
+    "sub": "Aros + pulsera de corazón + pinzas mini",
+    "description": "Tres favoritos para todos los días, juntos y más baratos: aros de acero bañados en oro, pulsera de corazón con cristales y set de 6 pinzas mini. Por separado salen $21.700.",
+    "includes": [
+      "Aros de acero 304 bañados en oro",
+      "Pulsera de corazón con cristales",
+      "Set de 6 pinzas mini mate"
+    ],
+    "image": "assets/products/pack-brillo-diario/01.webp",
+    "gallery": [
+      "assets/products/pack-brillo-diario/01.webp",
+      "assets/products/aros-acero-304/01.webp",
+      "assets/products/pulsera-corazon/01.webp",
+      "assets/products/pinzas-mini/01.webp"
+    ],
+    "bg": "#ffe4ee",
+    "tags": [
+      "pack",
+      "regalo",
+      "joyas"
+    ],
+    "bundle": [
+      "MUSA-A03",
+      "MUSA-P02",
+      "MUSA-H01"
+    ],
+    "compareAt": 21700
+  },
+  {
+    "digital": false,
+    "active": true,
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "favorites": 0,
+    "sizes": [],
+    "stock": 0,
+    "id": "MUSA-PK02-ROSA",
+    "name": "Pack Para llevar en la cartera",
+    "price": 20900,
+    "category": "Accesorios",
+    "badge": "PACK MUSA ✦",
+    "sub": "Espejo corazón + portalabial + perfumero",
+    "description": "Lo que siempre querés tener a mano, en un solo regalo. Esta versión trae espejo rosa, portalabial rosa y perfumero rosa. Por separado salen $24.700.",
+    "includes": [
+      "Espejo de bolsillo corazón con funda",
+      "Portalabial llavero con espejo corazón",
+      "Perfumero recargable 5 ml con llavero flor"
+    ],
+    "image": "assets/products/pack-cartera/01.webp",
+    "gallery": [
+      "assets/products/pack-cartera/01.webp",
+      "assets/products/espejo-corazon/02.webp",
+      "assets/products/portalabial-espejo/01.webp",
+      "assets/products/perfumero-recargable/01.webp"
+    ],
+    "bg": "#efe4f7",
+    "tags": [
+      "pack",
+      "regalo",
+      "cartera"
+    ],
+    "bundle": [
+      "MUSA-E01-ROSA",
+      "MUSA-PL01-ROSA",
+      "MUSA-PF01-ROSA"
+    ],
+    "compareAt": 24700,
+    "group": "MUSA-PK02",
+    "variantLabel": "Rosa",
+    "variantType": "Tono"
+  },
+  {
+    "digital": false,
+    "active": true,
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "favorites": 0,
+    "sizes": [],
+    "stock": 0,
+    "id": "MUSA-PK02-LILA",
+    "name": "Pack Para llevar en la cartera",
+    "price": 20900,
+    "category": "Accesorios",
+    "badge": "PACK MUSA ✦",
+    "sub": "Espejo corazón + portalabial + perfumero",
+    "description": "Lo que siempre querés tener a mano, en un solo regalo. Esta versión trae espejo lila, portalabial blanco y perfumero lila. Por separado salen $24.700.",
+    "includes": [
+      "Espejo de bolsillo corazón con funda",
+      "Portalabial llavero con espejo corazón",
+      "Perfumero recargable 5 ml con llavero flor"
+    ],
+    "image": "assets/products/pack-cartera/01.webp",
+    "gallery": [
+      "assets/products/pack-cartera/01.webp",
+      "assets/products/espejo-corazon/02.webp",
+      "assets/products/portalabial-espejo/01.webp",
+      "assets/products/perfumero-recargable/01.webp"
+    ],
+    "bg": "#efe4f7",
+    "tags": [
+      "pack",
+      "regalo",
+      "cartera"
+    ],
+    "bundle": [
+      "MUSA-E01-LILA",
+      "MUSA-PL01-BLANCO",
+      "MUSA-PF01-LILA"
+    ],
+    "compareAt": 24700,
+    "group": "MUSA-PK02",
+    "variantLabel": "Lila",
+    "variantType": "Tono"
   }
 ]

@@ -3,15 +3,21 @@
 // siempre se toman del catálogo, nunca de lo que manda el navegador.
 const CATALOG = require("../data/products.json");
 
+function rawStock(p) { return p.digital ? 10 : Math.max(0, Number(p.stock) || 0); }
+
 function getProduct(id) {
   const p = CATALOG.find(x => x.id === id && x.active);
   if (!p) return null;
+  // Pack: su stock es el del producto que menos queda; si falta uno, no se vende.
+  const parts = Array.isArray(p.bundle) ? p.bundle.map(b => CATALOG.find(x => x.id === b && x.active)) : null;
+  if (parts && !parts.every(Boolean)) return null;
   return {
     name: p.variantLabel ? `${p.name} · ${p.variantLabel}` : p.name,
     price: Number(p.price),
     promo: p.promo || "",
     physical: !p.digital,
-    stock: p.digital ? 10 : Math.max(0, Number(p.stock) || 0)
+    stock: parts ? Math.min(...parts.map(rawStock)) : rawStock(p),
+    components: parts ? p.bundle : [id]
   };
 }
 
@@ -74,6 +80,15 @@ module.exports = async (req, res) => {
     if (items.length < rawItems.length) return json(res, 409, { error: "Algún producto de tu bolsa ya no está disponible. Revisá la bolsa y probá de nuevo. ♡" });
 
     if (!items.length) return json(res, 400, { error: "No hay productos válidos." });
+
+    // Que no se venda más de lo que hay, sumando productos sueltos y dentro de packs.
+    const need = {};
+    items.forEach(item => item.product.components.forEach(c => { need[c] = (need[c] || 0) + item.quantity; }));
+    const overSold = Object.entries(need).some(([c, q]) => {
+      const p = CATALOG.find(x => x.id === c);
+      return p && !p.digital && q > rawStock(p);
+    });
+    if (overSold) return json(res, 409, { error: "Algún producto de tu bolsa (suelto o dentro de un pack) ya no tiene stock suficiente. Revisá la bolsa y probá de nuevo. ♡" });
     const hasPhysical = items.some(item => item.product.physical);
 
     const couponCode = String(req.body?.coupon || "").trim().toUpperCase();

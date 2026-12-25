@@ -10,7 +10,14 @@ const money = n => new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS
 async function loadProducts(){
   const response=await fetch('data/products.json', {cache:'no-store'});
   if(!response.ok) throw new Error('No se pudo cargar el catálogo');
-  products = (await response.json()).filter(p=>p.active);
+  const all = await response.json();
+  products = all.filter(p=>p.active);
+  // Packs: el stock sale de sus productos. Si falta uno, el pack queda agotado.
+  products.forEach(p=>{
+    if(!Array.isArray(p.bundle)) return;
+    const parts=p.bundle.map(id=>all.find(x=>x.id===id&&x.active));
+    p.stock=parts.every(Boolean)?Math.min(...parts.map(x=>Math.max(0,Number(x.stock)||0))):0;
+  });
   syncFavorites();
   renderCatalog();
   renderHome();
@@ -111,6 +118,20 @@ function promo3x2(lines){
 }
 function bagLines(){ return bag.map(x=>({p:products.find(p=>p.id===x.id),qty:x.qty})).filter(l=>l.p); }
 
+// Cuántas unidades de cada producto real pide la bolsa (sueltos + dentro de packs).
+function componentDemand(list){
+  const need={};
+  list.forEach(x=>{
+    const p=products.find(p=>p.id===x.id); if(!p) return;
+    (Array.isArray(p.bundle)?p.bundle:[p.id]).forEach(id=>{ need[id]=(need[id]||0)+x.qty; });
+  });
+  return need;
+}
+function fitsStock(list){
+  const need=componentDemand(list);
+  return Object.entries(need).every(([id,q])=>{ const p=products.find(p=>p.id===id); return !p || p.digital || q<=p.stock; });
+}
+
 function slugify(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 
 function swapCover(btn,src){
@@ -140,7 +161,7 @@ function card(p,variants){
         <div class="product-name">${p.digital?`<a href="producto/${slugify(p.name)}.html">${p.name}</a>`:`<a href="producto/ficha.html?id=${p.id}">${p.name}</a>`}</div>
         <div class="product-sub">${p.sub}${p.pages ? ` · ${p.pages} páginas` : ""}</div>
       </div>
-      <div class="product-price">${money(p.price)}</div>
+      <div class="product-price">${p.compareAt?`<s class="compare-at">${money(p.compareAt)}</s>`:''}${money(p.price)}</div>
     </div>
     ${variants.length>1?`<div class="variant-picker"><span class="variant-title">${p.variantType||'Variante'}: <b class="variant-current">${p.variantLabel||''}</b></span><div class="variant-chips" role="group" aria-label="Elegí ${String(p.variantType||'variante').toLowerCase()}">${variants.map(v=>`<button type="button" class="variant-chip${v.id===p.id?' is-active':''}${v.stock<=0?' is-out':''}" data-id="${v.id}" aria-pressed="${v.id===p.id}" onclick="selectVariant(this)">${v.variantLabel}</button>`).join('')}</div></div>`:''}
     ${isPhysical ? `<div class="stock-pill"${p.stock>0&&p.stock<=3?'':' hidden'}>${p.stock === 1 ? "ÚLTIMA UNIDAD" : `${p.stock} DISPONIBLES`}</div>` : ""}
@@ -315,7 +336,14 @@ function addToBag(id){
   if(!p) return;
   const found=bag.find(x=>x.id===id);
   if(!p.digital && p.stock<=0) return;
-  if(found){ found.qty=Math.min(found.qty+1,p.digital?10:p.stock); } else { bag.push({id,qty:1}); }
+  const next=bag.map(x=>({...x}));
+  const f=next.find(x=>x.id===id);
+  if(f){ f.qty=Math.min(f.qty+1,p.digital?10:p.stock); } else { next.push({id,qty:1}); }
+  if(!p.digital && !fitsStock(next)){
+    alert('Ya tenés en la bolsa todas las unidades que quedan de ese producto (suelto o dentro de un pack). ♡');
+    openBag(); return;
+  }
+  bag=next;
   renderBag();
   openBag();
 }
