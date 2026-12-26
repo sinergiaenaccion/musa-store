@@ -1181,16 +1181,15 @@
   },
   {
     "id": "MUSA-H01",
-    "name": "Set de 6 pinzas mini mate",
-    "price": 8900,
-    "stock": 3,
+    "name": "Set de 3 broches para pelo medianos mate",
+    "price": 7900,
+    "stock": 6,
     "category": "Beauty",
     "badge": "MUSA BEAUTY",
-    "sub": "6 pinzas mate de 3,5 a 4,5 cm",
-    "description": "Pinzas mini de acabado mate con formas de corazón, moño, flor y cereza. Sirven para medio recogido, flequillo o para sumar un detalle al peinado.",
+    "sub": "3 broches medianos de acabado mate",
+    "description": "Broches para pelo medianos de acabado mate, con formas de corazón, moño, flor y cereza. Sirven para medio recogido, para sujetar el pelo suelto o para sumar un detalle al peinado.",
     "includes": [
-      "6 pinzas mini surtidas",
-      "Tamaño aproximado: 3,5 a 4,5 cm",
+      "3 broches medianos surtidos",
       "Colores neutros: negro, crema, gris y topo"
     ],
     "digital": false,
@@ -1207,7 +1206,7 @@
     "newDrop": true,
     "tags": [
       "pelo",
-      "pinzas",
+      "broches",
       "accesorios",
       "regalo"
     ],
@@ -2015,15 +2014,15 @@
     "stock": 0,
     "id": "MUSA-PK01",
     "name": "Pack Brillo diario",
-    "price": 18500,
+    "price": 17600,
     "category": "Joyas",
     "badge": "PACK MUSA ✦",
-    "sub": "Aros + pulsera de corazón + pinzas mini",
-    "description": "Tres favoritos para todos los días, juntos y más baratos: aros de acero bañados en oro, pulsera de corazón con cristales y set de 6 pinzas mini. Por separado salen $21.700.",
+    "sub": "Aros + pulsera de corazón + 3 broches para pelo",
+    "description": "Tres favoritos para todos los días, juntos y más baratos: aros de acero bañados en oro, pulsera de corazón con cristales y un set de 3 broches para pelo medianos. Por separado salen $20.700.",
     "includes": [
       "Aros de acero 304 bañados en oro",
       "Pulsera de corazón con cristales",
-      "Set de 6 pinzas mini mate"
+      "Set de 3 broches para pelo medianos mate"
     ],
     "image": "assets/products/pack-brillo-diario/01.webp",
     "gallery": [
@@ -2043,7 +2042,7 @@
       "MUSA-P02",
       "MUSA-H01"
     ],
-    "compareAt": 21700
+    "compareAt": 20700
   },
   {
     "digital": false,
