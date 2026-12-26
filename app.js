@@ -511,7 +511,9 @@ document.querySelector('#newsletterForm')?.addEventListener('submit',async e=>{
     });
     const data=await response.json();
     if(!response.ok) throw new Error(data.error || 'newsletter_error');
-    form.innerHTML='<strong>YA FORMÁS PARTE DE MUSA CLUB ♡</strong><span style="display:block;margin-top:8px;color:#665b63">Te damos la bienvenida. Revisá tu mail: acabamos de enviarte un mensaje de bienvenida con todo lo que vas a recibir.</span>';
+    form.innerHTML=data.welcomeSent===false
+      ? '<strong>YA FORMÁS PARTE DE MUSA CLUB ♡</strong><span style="display:block;margin-top:8px;color:#665b63">Te damos la bienvenida. Tu código de 10% OFF para la primera compra es <strong>BIENVENIDA10</strong>. ✦</span>'
+      : '<strong>YA FORMÁS PARTE DE MUSA CLUB ♡</strong><span style="display:block;margin-top:8px;color:#665b63">Te damos la bienvenida. Revisá tu mail: acabamos de enviarte un mensaje de bienvenida con todo lo que vas a recibir.</span>';
   }catch(error){
     console.warn('No se pudo completar MUSA CLUB:',error);
     button.disabled=false;
@@ -618,8 +620,10 @@ clubPopupForm?.addEventListener('submit',async e=>{
     buyerEmail=email;
     localStorage.setItem('musaBuyerEmail',email);
     try{localStorage.setItem('musaClubJoined','1')}catch(e){}
-    clubPopupForm.innerHTML='<strong class="club-success">YA SOS PARTE DE MUSA CLUB ♡</strong><span>Revisá tu mail: te enviamos tu bienvenida y tu beneficio de 10% OFF.</span>';
-    setTimeout(closeClubPopup,2200);
+    clubPopupForm.innerHTML=data.welcomeSent===false
+      ? '<strong class="club-success">YA SOS PARTE DE MUSA CLUB ♡</strong><span>Tu código de 10% OFF es <strong>BIENVENIDA10</strong>. Usalo en tu primera compra ✦</span>'
+      : '<strong class="club-success">YA SOS PARTE DE MUSA CLUB ♡</strong><span>Revisá tu mail: te enviamos tu bienvenida y tu beneficio de 10% OFF.</span>';
+    setTimeout(closeClubPopup,data.welcomeSent===false?7000:2200);
   }catch(error){
     button.disabled=false;
     button.textContent='QUIERO MI BENEFICIO ✦';
