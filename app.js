@@ -576,6 +576,16 @@ clubTab?.addEventListener('click',openClubPopup);
 clubPopupClose?.addEventListener('click',closeClubPopup);
 clubPopup?.addEventListener('click',e=>{if(e.target===clubPopup) closeClubPopup();});
 (function initClubPrompt(){
+  // Si entran desde una Story o un link del club (?club=1, utm de Instagram o
+  // referencia de Instagram), el cartel sale enseguida, aunque ya lo hayan visto.
+  let joined=false; try{joined=localStorage.getItem('musaClubJoined')==='1'}catch(e){}
+  const q=new URLSearchParams(location.search);
+  const fromStory=q.get('club')==='1' || /instagram|^ig$|story/i.test((q.get('utm_source')||'')+' '+(q.get('utm_medium')||'')) || /instagram\.com/i.test(document.referrer||'');
+  if(fromStory && !joined){
+    try{localStorage.setItem('musaClubPromptAt',String(Date.now()))}catch(e){}
+    setTimeout(()=>openClubPopup(),600);
+    return;
+  }
   let last=0; try{last=Number(localStorage.getItem('musaClubPromptAt')||0)}catch(e){}
   if(Date.now()-last<7*864e5) return;
   let shown=false;
@@ -607,6 +617,7 @@ clubPopupForm?.addEventListener('submit',async e=>{
     if(!response.ok) throw new Error(data.error || 'No pudimos completar la suscripción.');
     buyerEmail=email;
     localStorage.setItem('musaBuyerEmail',email);
+    try{localStorage.setItem('musaClubJoined','1')}catch(e){}
     clubPopupForm.innerHTML='<strong class="club-success">YA SOS PARTE DE MUSA CLUB ♡</strong><span>Revisá tu mail: te enviamos tu bienvenida y tu beneficio de 10% OFF.</span>';
     setTimeout(closeClubPopup,2200);
   }catch(error){
