@@ -50,6 +50,12 @@
           main.innerHTML = '<p class="empty-results">Este producto no está disponible. <a href="../index.html#physical">Volver a la tienda</a></p>';
           return;
         }
+        // Packs: el stock sale de sus productos; si falta uno, queda agotado.
+        list.forEach(x => {
+          if (!Array.isArray(x.bundle)) return;
+          const parts = x.bundle.map(b => list.find(y => y.id === b && y.active));
+          x.stock = parts.every(Boolean) ? Math.min(...parts.map(y => Math.max(0, Number(y.stock) || 0))) : 0;
+        });
         const variants = p.group ? list.filter(x => x.group === p.group && x.active) : [];
         document.title = p.name + (p.variantLabel ? ' · ' + p.variantLabel : '') + ' | MUSA';
         const gallery = p.gallery || (p.image ? [p.image] : []);
