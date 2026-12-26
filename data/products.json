@@ -1181,16 +1181,15 @@
   },
   {
     "id": "MUSA-H01",
-    "name": "Set de 6 pinzas mini mate",
-    "price": 8900,
-    "stock": 3,
+    "name": "Set de 3 broches para pelo medianos mate",
+    "price": 7900,
+    "stock": 6,
     "category": "Beauty",
     "badge": "MUSA BEAUTY",
-    "sub": "6 pinzas mate de 3,5 a 4,5 cm",
-    "description": "Pinzas mini de acabado mate con formas de corazón, moño, flor y cereza. Sirven para medio recogido, flequillo o para sumar un detalle al peinado.",
+    "sub": "3 broches medianos de acabado mate",
+    "description": "Broches para pelo medianos de acabado mate, con formas de corazón, moño, flor y cereza. Sirven para medio recogido, para sujetar el pelo suelto o para sumar un detalle al peinado.",
     "includes": [
-      "6 pinzas mini surtidas",
-      "Tamaño aproximado: 3,5 a 4,5 cm",
+      "3 broches medianos surtidos",
       "Colores neutros: negro, crema, gris y topo"
     ],
     "digital": false,
@@ -1207,7 +1206,7 @@
     "newDrop": true,
     "tags": [
       "pelo",
-      "pinzas",
+      "broches",
       "accesorios",
       "regalo"
     ],
@@ -2003,5 +2002,386 @@
     "group": "MUSA-TR01",
     "variantLabel": "Negro",
     "variantType": "Color"
+  },
+  {
+    "digital": false,
+    "active": true,
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "favorites": 0,
+    "sizes": [],
+    "stock": 0,
+    "id": "MUSA-PK01",
+    "name": "Pack Brillo diario",
+    "price": 17600,
+    "category": "Joyas",
+    "badge": "PACK MUSA ✦",
+    "sub": "Aros + pulsera de corazón + 3 broches para pelo",
+    "description": "Tres favoritos para todos los días, juntos y más baratos: aros de acero bañados en oro, pulsera de corazón con cristales y un set de 3 broches para pelo medianos. Por separado salen $20.700.",
+    "includes": [
+      "Aros de acero 304 bañados en oro",
+      "Pulsera de corazón con cristales",
+      "Set de 3 broches para pelo medianos mate"
+    ],
+    "image": "assets/products/pack-brillo-diario/01.webp",
+    "gallery": [
+      "assets/products/pack-brillo-diario/01.webp",
+      "assets/products/aros-acero-304/01.webp",
+      "assets/products/pulsera-corazon/01.webp",
+      "assets/products/pinzas-mini/01.webp"
+    ],
+    "bg": "#ffe4ee",
+    "tags": [
+      "pack",
+      "regalo",
+      "joyas"
+    ],
+    "bundle": [
+      "MUSA-A03",
+      "MUSA-P02",
+      "MUSA-H01"
+    ],
+    "compareAt": 20700
+  },
+  {
+    "digital": false,
+    "active": true,
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "favorites": 0,
+    "sizes": [],
+    "stock": 0,
+    "id": "MUSA-PK02-ROSA",
+    "name": "Pack Para llevar en la cartera",
+    "price": 20900,
+    "category": "Accesorios",
+    "badge": "PACK MUSA ✦",
+    "sub": "Espejo corazón + portalabial + perfumero",
+    "description": "Lo que siempre querés tener a mano, en un solo regalo. Esta versión trae espejo rosa, portalabial rosa y perfumero rosa. Por separado salen $24.700.",
+    "includes": [
+      "Espejo de bolsillo corazón con funda",
+      "Portalabial llavero con espejo corazón",
+      "Perfumero recargable 5 ml con llavero flor"
+    ],
+    "image": "assets/products/pack-cartera/01.webp",
+    "gallery": [
+      "assets/products/pack-cartera/01.webp",
+      "assets/products/espejo-corazon/02.webp",
+      "assets/products/portalabial-espejo/01.webp",
+      "assets/products/perfumero-recargable/01.webp"
+    ],
+    "bg": "#efe4f7",
+    "tags": [
+      "pack",
+      "regalo",
+      "cartera"
+    ],
+    "bundle": [
+      "MUSA-E01-ROSA",
+      "MUSA-PL01-ROSA",
+      "MUSA-PF01-ROSA"
+    ],
+    "compareAt": 24700,
+    "group": "MUSA-PK02",
+    "variantLabel": "Rosa",
+    "variantType": "Tono"
+  },
+  {
+    "digital": false,
+    "active": true,
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "favorites": 0,
+    "sizes": [],
+    "stock": 0,
+    "id": "MUSA-PK02-LILA",
+    "name": "Pack Para llevar en la cartera",
+    "price": 20900,
+    "category": "Accesorios",
+    "badge": "PACK MUSA ✦",
+    "sub": "Espejo corazón + portalabial + perfumero",
+    "description": "Lo que siempre querés tener a mano, en un solo regalo. Esta versión trae espejo lila, portalabial blanco y perfumero lila. Por separado salen $24.700.",
+    "includes": [
+      "Espejo de bolsillo corazón con funda",
+      "Portalabial llavero con espejo corazón",
+      "Perfumero recargable 5 ml con llavero flor"
+    ],
+    "image": "assets/products/pack-cartera/01.webp",
+    "gallery": [
+      "assets/products/pack-cartera/01.webp",
+      "assets/products/espejo-corazon/02.webp",
+      "assets/products/portalabial-espejo/01.webp",
+      "assets/products/perfumero-recargable/01.webp"
+    ],
+    "bg": "#efe4f7",
+    "tags": [
+      "pack",
+      "regalo",
+      "cartera"
+    ],
+    "bundle": [
+      "MUSA-E01-LILA",
+      "MUSA-PL01-BLANCO",
+      "MUSA-PF01-LILA"
+    ],
+    "compareAt": 24700,
+    "group": "MUSA-PK02",
+    "variantLabel": "Lila",
+    "variantType": "Tono"
+  },
+  {
+    "id": "MUSA-PK03-ROSA",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color rosa. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-ROSA"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Rosa",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-VERDE",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color verde. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-VERDE"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Verde",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-NARANJA",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color naranja. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-NARANJA"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Naranja",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-LILA",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color lila. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-LILA"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Lila",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-GRIS",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color gris. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-GRIS"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Gris",
+    "variantType": "Color de toalla"
+  },
+  {
+    "id": "MUSA-PK03-NEGRO",
+    "name": "Kit pileta",
+    "price": 23000,
+    "stock": 0,
+    "category": "Verano",
+    "badge": "PACK MUSA ✦",
+    "sub": "Hamaca inflable + toalla refrescante",
+    "description": "Todo para la pileta en un solo regalo: la hamaca inflable y una toalla refrescante con estuche, color negro. Por separado salen $27.800.",
+    "includes": [
+      "Hamaca inflable para pileta",
+      "Toalla refrescante con estuche"
+    ],
+    "digital": false,
+    "active": true,
+    "image": "assets/products/kit-pileta/01.webp",
+    "gallery": [
+      "assets/products/kit-pileta/01.webp",
+      "assets/products/hamaca-inflable-rosa/01.webp",
+      "assets/products/toalla-refrescante/01.webp"
+    ],
+    "bg": "#fff0d6",
+    "featured": false,
+    "musaPick": false,
+    "newDrop": true,
+    "tags": [
+      "pack",
+      "regalo",
+      "verano",
+      "pileta"
+    ],
+    "favorites": 0,
+    "sizes": [],
+    "bundle": [
+      "MUSA-HP01-ROSA",
+      "MUSA-TR01-NEGRO"
+    ],
+    "compareAt": 27800,
+    "group": "MUSA-PK03",
+    "variantLabel": "Negro",
+    "variantType": "Color de toalla"
   }
 ]
