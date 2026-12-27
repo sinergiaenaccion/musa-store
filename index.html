@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#top">Saltar al contenido</a>
   <div class="announcement">
     <span>🎄 NAVIDAD Y REYES EN MUSA</span><i></i>
     <span>10% OFF EN TU PRIMERA COMPRA</span><i></i>
@@ -296,7 +297,7 @@
   <a class="whatsapp-float" href="https://wa.me/5493513394174?text=Hola%20MUSA%20%F0%9F%92%97%20Quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribir a MUSA por WhatsApp"><span><strong>HABLEMOS</strong><small>Escribinos ♡</small></span><b aria-hidden="true"><svg viewBox="0 0 32 32" role="img"><path d="M16 3.5A12.4 12.4 0 0 0 5.2 22.1L3.6 28.5l6.6-1.7A12.5 12.5 0 1 0 16 3.5Zm0 22.5a10 10 0 0 1-5.1-1.4l-.4-.2-3.9 1 1-3.8-.3-.4A10 10 0 1 1 16 26Zm5.5-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2c-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.9-1.6.1-.2.1-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.3 3.5 5.6 4.8 2.1.9 2.1.6 2.5.6.4 0 1.8-.7 2-1.3.3-.6.3-1.2.2-1.3-.1-.1-.3-.2-.6-.3Z"/></svg></b></a>
 
   <button class="club-tab" id="clubTab" type="button"><span>10% OFF</span><strong>MUSA<br>CLUB ♡</strong></button>
-  <div class="club-popup" id="clubPopup" aria-hidden="true">
+  <div class="club-popup" id="clubPopup" role="dialog" aria-modal="true" aria-label="MUSA Club" aria-hidden="true">
     <div class="club-popup-card">
       <button class="club-popup-close" id="clubPopupClose" type="button" aria-label="Cerrar">×</button>
       <div class="club-popup-image glam-visual" aria-hidden="true">
@@ -319,10 +320,10 @@
 
 
 
-  <div class="search-overlay" id="searchOverlay" aria-hidden="true"><button class="close-overlay" id="closeSearch">×</button><div class="search-box"><p class="eyebrow">BUSCÁ EN MUSA</p><input id="searchInput" type="search" placeholder="¿Qué estás buscando?"><p id="searchHint">Probá: glow, study, relax, planner...</p></div></div>
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Buscar en MUSA" aria-hidden="true"><button class="close-overlay" id="closeSearch" type="button" aria-label="Cerrar búsqueda">×</button><div class="search-box"><p class="eyebrow">BUSCÁ EN MUSA</p><input id="searchInput" type="search" aria-label="Buscar productos" placeholder="¿Qué estás buscando?"><p id="searchHint">Probá: glow, study, relax, planner...</p></div></div>
 
-  <aside class="bag-drawer" id="bagDrawer" aria-hidden="true">
-    <div class="drawer-head"><h3>TU BOLSA ♡</h3><button id="closeBag">×</button></div>
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Tu bolsa" aria-hidden="true">
+    <div class="drawer-head"><h3>TU BOLSA ♡</h3><button id="closeBag" type="button" aria-label="Cerrar bolsa">×</button></div>
     <div id="bagItems" class="bag-items"><p class="empty-bag">Tu bolsa está esperando algo lindo ✦</p></div>
     <div class="bag-footer">
       <div class="buyer-email-box"><label for="buyerEmail">EMAIL DE COMPRA ♡</label><input id="buyerEmail" type="email" placeholder="tu@email.com" autocomplete="email"><small>Lo usamos para validar beneficios de MUSA CLUB y asociar tu compra.</small></div>
