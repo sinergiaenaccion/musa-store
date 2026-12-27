@@ -728,3 +728,41 @@ function renderGifts(max, btn){
   const list = GIFT_IDS.map(findMain).filter(p => p && p.price >= min && p.price <= max);
   grid.innerHTML = list.map(p => `<a class="gift-card" href="${fichaUrl(p)}"><img src="${p.image}" alt="" loading="lazy"><strong>${baseName(p)}</strong><span>${money(p.price)}</span></a>`).join('');
 }
+
+// Accesibilidad de las ventanas (MUSA Club, búsqueda y bolsa):
+// Escape las cierra, el foco entra al abrirlas, no se escapa con Tab
+// y vuelve al botón que las abrió al cerrarlas.
+(function(){
+  const FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const dialogs=[
+    {el:document.querySelector('#clubPopup'),close:()=>{if(typeof closeClubPopup==='function') closeClubPopup();}},
+    {el:document.querySelector('#searchOverlay'),close:()=>document.querySelector('#closeSearch')?.click()},
+    {el:document.querySelector('#bagDrawer'),close:()=>{if(typeof closeBag==='function') closeBag();}}
+  ].filter(d=>d.el);
+  const visible=el=>!!(el.offsetWidth||el.offsetHeight||el.getClientRects().length);
+  const focusables=el=>[...el.querySelectorAll(FOCUSABLE)].filter(visible);
+  const openDialog=()=>dialogs.find(d=>d.el.classList.contains('open'));
+  dialogs.forEach(d=>{
+    let opener=null, wasOpen=d.el.classList.contains('open');
+    new MutationObserver(()=>{
+      const isOpen=d.el.classList.contains('open');
+      if(isOpen===wasOpen) return;
+      wasOpen=isOpen;
+      if(isOpen){
+        opener=document.activeElement;
+        setTimeout(()=>{ if(!d.el.contains(document.activeElement)){ const f=focusables(d.el); (f[0]||d.el).focus(); } },120);
+      }else if(opener && document.contains(opener)){
+        opener.focus(); opener=null;
+      }
+    }).observe(d.el,{attributes:true,attributeFilter:['class']});
+  });
+  document.addEventListener('keydown',e=>{
+    const d=openDialog(); if(!d) return;
+    if(e.key==='Escape'){ e.preventDefault(); d.close(); return; }
+    if(e.key!=='Tab') return;
+    const f=focusables(d.el); if(!f.length) return;
+    const first=f[0], last=f[f.length-1];
+    if(e.shiftKey && (document.activeElement===first || !d.el.contains(document.activeElement))){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && (document.activeElement===last || !d.el.contains(document.activeElement))){ e.preventDefault(); first.focus(); }
+  });
+})();
