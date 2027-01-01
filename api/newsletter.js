@@ -1,4 +1,5 @@
 const crypto = require("node:crypto");
+const { resendKeys, contactsKey, sendEmail } = require("./_resend");
 
 function json(res, status, body) {
   res.status(status).setHeader("Content-Type", "application/json");
@@ -42,17 +43,12 @@ module.exports = async (req, res) => {
   const email = String(req.body?.email || "").trim().toLowerCase();
   if (!validEmail(email)) return json(res, 400, { error: "Ingresá un email válido." });
 
-  const sendingApiKey = process.env.RESEND_API_KEY;
-  const contactsApiKey = process.env.RESEND_CONTACTS_API_KEY || sendingApiKey;
+  const contactsApiKey = contactsKey();
 
-  if (!sendingApiKey) {
+  if (!resendKeys().length) {
     return json(res, 503, { error: "El servicio de email todavía no está configurado." });
   }
 
-  const sendingHeaders = {
-    Authorization: `Bearer ${sendingApiKey}`,
-    "Content-Type": "application/json"
-  };
   const contactsHeaders = {
     Authorization: `Bearer ${contactsApiKey}`,
     "Content-Type": "application/json"
@@ -83,28 +79,25 @@ module.exports = async (req, res) => {
 
     const hash = crypto.createHash("sha256").update(email).digest("hex").slice(0, 24);
 
-    const emailResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        ...sendingHeaders,
-        "Idempotency-Key": `musa-club-welcome-${hash}`
-      },
-      body: JSON.stringify({
+    const welcome = await sendEmail(
+      {
         from: process.env.MUSA_FROM_EMAIL || "MUSA <hola@hellomusa.store>",
         to: [email],
-        template: {
-          id: "7e71bd3b-7ccb-46a2-b8b1-3548e9f07d1d"
-        }
-      })
-    });
+        template: { id: "7e71bd3b-7ccb-46a2-b8b1-3548e9f07d1d" }
+      },
+      { idempotencyKey: `musa-club-welcome-${hash}` }
+    );
 
-    if (!emailResponse.ok && emailResponse.status !== 409) {
-      const detail = (await emailResponse.text()).slice(0, 300);
-      console.error("Resend no pudo enviar la bienvenida.", emailResponse.status, detail);
-      return json(res, 502, { error: "No pudimos enviar el email de bienvenida. Revisá el email e intentá nuevamente." });
+    if (!welcome.ok && !contactSaved) {
+      return json(res, 502, { error: "No pudimos completar la suscripción. Revisá el email e intentá nuevamente." });
     }
 
-    return json(res, 200, { ok: true, contactSaved });
+    if (!welcome.ok) {
+      // La anotada quedó guardada: le mostramos el código en pantalla en vez de perderla.
+      return json(res, 200, { ok: true, contactSaved, welcomeSent: false, code: "BIENVENIDA10" });
+    }
+
+    return json(res, 200, { ok: true, contactSaved, welcomeSent: true });
   } catch (error) {
     console.error("Newsletter error", error);
     return json(res, 500, { error: "No pudimos completar la suscripción. Probá nuevamente en unos segundos." });

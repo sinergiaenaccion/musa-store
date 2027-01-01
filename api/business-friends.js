@@ -1,3 +1,4 @@
+const { resendKeys, sendEmail } = require("./_resend");
 function json(res, status, body) {
   res.status(status).setHeader("Content-Type", "application/json");
   res.end(JSON.stringify(body));
@@ -39,15 +40,10 @@ module.exports = async (req, res) => {
     return json(res, 400, { error: "Completá todos los campos obligatorios." });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return json(res, 503, { error: "El formulario todavía no está conectado." });
+  if (!resendKeys().length) return json(res, 503, { error: "El formulario todavía no está conectado." });
 
   const from = process.env.MUSA_FROM_EMAIL || "MUSA <hola@hellomusa.store>";
   const destination = process.env.MUSA_BUSINESS_EMAIL || "hola@hellomusa.store";
-  const headers = {
-    Authorization: `Bearer ${apiKey}`,
-    "Content-Type": "application/json"
-  };
 
   const internalHtml = `
     <div style="font-family:Arial,sans-serif;line-height:1.6;color:#252331">
@@ -78,33 +74,23 @@ module.exports = async (req, res) => {
   `;
 
   try {
-    const internal = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        from,
-        to: [destination],
-        reply_to: email,
-        subject: `MUSA Empresa Amiga · ${company} · ${name} ${surname}`,
-        html: internalHtml
-      })
+    const internal = await sendEmail({
+      from,
+      to: [destination],
+      reply_to: email,
+      subject: `MUSA Empresa Amiga · ${company} · ${name} ${surname}`,
+      html: internalHtml
     });
 
     if (!internal.ok) {
-      const detail = (await internal.text()).slice(0, 300);
-      console.error("MUSA Empresa Amiga internal email error", internal.status, detail);
       return json(res, 502, { error: "No pudimos enviar tu solicitud. Probá nuevamente en unos segundos." });
     }
 
-    const confirmation = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        from,
-        to: [email],
-        subject: "Recibimos tu solicitud · MUSA Empresa Amiga ♡",
-        html: confirmationHtml
-      })
+    const confirmation = await sendEmail({
+      from,
+      to: [email],
+      subject: "Recibimos tu solicitud · MUSA Empresa Amiga ♡",
+      html: confirmationHtml
     });
 
     if (!confirmation.ok) {

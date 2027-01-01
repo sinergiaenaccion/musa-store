@@ -1,3 +1,4 @@
+const { resendKeys, sendEmail } = require("./_resend");
 function json(res, status, body) {
   res.status(status).setHeader("Content-Type", "application/json");
   res.end(JSON.stringify(body));
@@ -100,8 +101,8 @@ module.exports = async (req, res) => {
       return json(res, 200, { received: true });
     }
 
-    if (!process.env.RESEND_API_KEY) {
-      console.warn("RESEND_API_KEY no configurado; webhook recibido sin envío de email.");
+    if (!resendKeys().length) {
+      console.warn("Resend sin clave; webhook recibido sin envío de email.");
       return json(res, 200, { received: true });
     }
 
@@ -154,13 +155,8 @@ module.exports = async (req, res) => {
         ? download.downloadUrl
         : `${siteUrl.replace(/\/$/, "")}${download.downloadUrl}`;
 
-      const resendResponse = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
+      await sendEmail(
+        {
           from: process.env.MUSA_FROM_EMAIL || "MUSA <hola@hellomusa.store>",
           to: [email],
           template: {
@@ -169,14 +165,10 @@ module.exports = async (req, res) => {
               PRODUCT_NAME: download.name,
               DOWNLOAD_URL: absoluteDownloadUrl
             }
-          },
-          idempotency_key: `musa-purchase-${paymentId}-${download.productId}`
-        })
-      });
-
-      if (!resendResponse.ok) {
-        console.error("Resend no pudo enviar el email.", resendResponse.status, await resendResponse.text());
-      }
+          }
+        },
+        { idempotencyKey: `musa-purchase-${paymentId}-${download.productId}` }
+      );
     }
 
     return json(res, 200, { received: true });
